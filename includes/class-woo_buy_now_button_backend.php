@@ -41,7 +41,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Backend' ) ) {
 		 * Admin Scripts
 		 */
 		public function admin_assets() {
-			wp_enqueue_script( 'buy-now-button-admin-script', untrailingslashit( plugin_dir_url( __FILE__ ) ) . '/admin/js/scripts.js', array( 'jquery' ), '1.0.0' );
+			wp_enqueue_script( 'buy-now-button-admin-script', untrailingslashit( plugin_dir_url( __FILE__ ) ) . '/admin/js/scripts.js', array( 'jquery' ), '1.0.1' );
 		}
 
 		/**

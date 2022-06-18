@@ -5,8 +5,8 @@ Requires PHP: 5.6
 Requires at least: 4.8
 Tested up to: 6.0
 WC requires at least: 4.5
-WC tested up to: 6.5
-Stable tag: 1.0.0
+WC tested up to: 6.6
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,31 @@ WooCommerce Buy Now Button makes your customers' checkout process easier and fas
 == Description ==
 
 WooCommerce buy now button makes your customers' checkout process easier and faster. The Quick Buy Now Button for WooCommerce plugin allows to redirect customers directly to the checkout, cart, or any external link for quick buy.
+
+Do you want to make the purchase process more easier for your customers and speed up the checkout process? There is an excellent way to encourage your customers to make the purchase by placing WooCommerce Buy Now button on your shop and product page.
+
+When customers visit your shop and want to buy a product, they must go through a few steps (such as Add to Cart -> Cart Page -> Checkout Page), which might make the process lengthy for your customers.
+
+With the Quick Buy Now button plugin your customers can immediately buy the product they are viewing right away. WooCommerce quick buy now button is a flexible solution to make purchases quickly and hassle-free.
+
+The WooCommerce Buy Now Button is an excellent way to boost your sales and increase revenue. It allows your customers to buy the product with a single click, which is very convenient for them.
+
+It’s a lightweight plugin that gives you lots of features such as:
+
+=== Key Features: ===
+
+👉 **Set Buy Now Button Redirect Location**
+
+👉 **Enable / Disable Buy Now Button on Shop and Product page**
+
+👉 **Control Buy Now Button Position on Shop and Product page**
+
+👉 **Custom Buy Now Button Text Change**
+
+👉 **Default Cart Quantity for the Buy Now button on Shop Page**
+
+👉 **Auto Reset the Cart When Doing Buy Now**
+
 
 == Installation ==
 ###Automatic Install From WordPress Dashboard
