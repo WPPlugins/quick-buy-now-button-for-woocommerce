@@ -3,10 +3,10 @@ Contributors: tanvirul
 Tags: buy now, buy now button, add to cart, quick buy, woocommerce quick buy
 Requires PHP: 5.6
 Requires at least: 4.8
-Tested up to: 6.0
+Tested up to: 6.0.1
 WC requires at least: 4.5
-WC tested up to: 6.6
-Stable tag: 1.0.1
+WC tested up to: 6.7
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,8 @@ It’s a lightweight plugin that gives you lots of features such as:
 
 === Key Features: ===
 
-👉 **Set Buy Now Button Redirect Location**
+👉 **Buy Now Button Redirect Location**
+Redirect location (Cart page, Checkout page, or any custom link)
 
 👉 **Enable / Disable Buy Now Button on Shop and Product page**
 
@@ -39,6 +40,17 @@ It’s a lightweight plugin that gives you lots of features such as:
 👉 **Default Cart Quantity for the Buy Now button on Shop Page**
 
 👉 **Auto Reset the Cart When Doing Buy Now**
+
+👉 **Replace The Add To Cart Button**
+Replace the Add to Cart button with the new Buy Now button.
+
+👉 **Disable Buy Now Button on Specific Product Types**
+
+👉 **Control Buy Now Button on Specific Product Categories**
+
+👉 **Showing Buy Now Button on Specific Product**
+
+👉 **Product level Settings for Buy Now Buttons**
 
 
 == Installation ==

@@ -124,6 +124,57 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                 'default' => 'no'
             ),
 
+            array(
+                'id'      => 'wbnb_hide_add_to_cart',
+                'type'    => 'checkbox',
+                'title'   => esc_html__( 'Hide Add To Cart', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Hide Add To Cart Button from Single Product and Shop Page.', 'woo-buy-now-button' ),
+                'default' => 'no',
+                'is_pro'  => true,
+            ),
+
+            array(
+                'id'      => 'wbnb_disabled_product_type',
+                'type'    => 'multiselect',
+                'title'   => esc_html__( 'Disable on Product Types', 'woo-buy-now-button' ),
+                'desc' => esc_html__( 'Disable Buy Now Button Based on Specific Product Types.', 'woo-buy-now-button' ),
+                'class'   => 'wc-enhanced-select',
+                'default' => array(''),
+                'options' => wc_get_product_types(),
+                'custom_attributes' => array(
+                    'data-placeholder'=> esc_html__( 'Choose specific product type(s).', 'woo-buy-now-button' ),
+                ),
+                'is_pro' => true,
+            ),
+
+            array(
+                'id'      => 'wbnb_disabled_categories',
+                'type'    => 'multiselect',
+                'title'   => esc_html__( 'Disable on Categories', 'woo-buy-now-button' ),
+                'desc'    => 'Disable Buy Now Button Based on Specific Categories.',
+                'class'    => 'wc-enhanced-select',
+                'default'  => 'all',
+                'options'  => $this->get_product_category_id_name_array(),
+                'custom_attributes' => array(
+                    'data-placeholder' => esc_html__( 'Choose specific category(s).', 'woo-buy-now-button' ),
+                ),
+                'is_pro' => true,
+            ),
+
+            array(
+                'id'       => 'wbnb_disabled_products',
+                'type'     => 'multiselect',
+                'title'    => esc_html__( 'Disable on Products', 'woo-buy-now-button' ),
+                'desc'     => 'Disable Buy Now Button Based on Specific Products.',
+                'class'    => 'wc-enhanced-select',
+                'default'  => '',
+                'options'  => $this->get_product_id_name_array(),
+                'custom_attributes' => array(
+                    'data-placeholder' => esc_html__( 'Choose specific product(s).', 'woo-buy-now-button' ),
+                ),
+                'is_pro'  => true,
+            ),
+
             // General Section End
             array(
                 'type' => 'sectionend',

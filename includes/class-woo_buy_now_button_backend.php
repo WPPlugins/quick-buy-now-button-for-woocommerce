@@ -30,8 +30,12 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Backend' ) ) {
 		protected function hooks() {
 			add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ) );
 			add_filter( 'plugin_action_links_' . plugin_basename( WOO_BUY_NOW_BUTTON_PLUGIN_FILE ), array( $this, 'plugin_action_links' ) );
+			add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
 			add_filter( 'woocommerce_get_settings_pages', array( $this, 'admin_settings_page' ), 11 );
 			add_action( 'admin_menu', array( $this, 'admin_settings_menu' ) );
+
+			add_filter( 'woocommerce_product_data_tabs', array( $this, 'product_data_tab' ) );
+			add_action( 'woocommerce_product_data_panels', array( $this, 'product_data_panel' ) );
 		}
 
 		protected function init() {
@@ -56,7 +60,30 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Backend' ) ) {
 
 			$new_links['settings'] = sprintf( '<a href="%1$s" title="%2$s">%2$s</a>', $settings_link, esc_attr__( 'Settings', 'woo-buy-now-button' ) );
 
+			/*$pro_link = 'https://wpxpress.net/products/woocommerce-buy-now-button/';
+
+			if ( ! class_exists( 'Woo_Disable_Variable_Price_Range_Pro' ) ) {
+				$new_links['go-pro'] = sprintf( '<a target="_blank" style="color: #45b450; font-weight: bold;" href="%1$s" title="%2$s">%2$s</a>', esc_url( $pro_link ), esc_attr__( 'Go Pro', 'woo-buy-now-button' ) );
+			}*/
+
 			return array_merge( $links, $new_links );
+		}
+
+		/**
+		 * Plugin Row Meta
+		 */
+		public function plugin_row_meta( $links, $file ) {
+			if ( plugin_basename( WOO_BUY_NOW_BUTTON_PLUGIN_FILE ) !== $file ) {
+				return $links;
+			}
+
+			$report_url        = 'https://wpxpress.net/submit-ticket/';
+			$documentation_url = '#';
+
+			$row_meta['docs']    = sprintf( '<a target="_blank" href="%1$s" title="%2$s">%2$s</a>', esc_url( $documentation_url ), esc_html__( 'Documentation', 'woo-buy-now-button' ) );
+			$row_meta['support'] = sprintf( '<a target="_blank" href="%1$s">%2$s</a>', esc_url( $report_url ), esc_html__( 'Get Help &amp; Support', 'woo-buy-now-button' ) );
+
+			return array_merge( $links, $row_meta );
 		}
 
 		/**
@@ -84,6 +111,106 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Backend' ) ) {
 			) );
 
 			add_menu_page( $page_title, $menu_title, 'manage_options', $settings_link, '', 'dashicons-cart', 35 );
+		}
+
+		/**
+		 * Product level settings tab
+		 */
+		public function product_data_tab( $tabs ) {
+			$tabs['woo-buy-now-button-pro'] = array(
+				'label'    => esc_html__( 'Buy Now Button', 'woo-buy-now-button' ),
+				'target'   => 'woo-buy-now-button-pro-options',
+				'class'    => array( '' ),
+				'priority' => 2,
+			);
+
+			return $tabs;
+		}
+
+		/**
+		 * Product level settings panel
+		 */
+		public function product_data_panel() {
+			$is_buy_now_button_disable    = get_post_meta( get_the_ID(), 'is_buy_now_button_disable', true );
+			$is_add_to_cart_hide          = get_post_meta( get_the_ID(), 'is_add_to_cart_hide', true );
+			$is_quantity_hide             = get_post_meta( get_the_ID(), 'is_quantity_hide', true );
+			$default_qnt_number           = get_post_meta( get_the_ID(), 'default_qnt_number', true );
+			$buy_now_button_text          = get_post_meta( get_the_ID(), 'buy_now_button_text', true );
+			$buy_now_redirect_location    = get_post_meta( get_the_ID(), 'buy_now_redirect_location', true );
+			$buy_now_redirect_custom_link = get_post_meta( get_the_ID(), 'buy_now_redirect_custom_link', true );
+			$is_pro = ( ! function_exists( 'woo_buy_now_button_pro' ) ) ? 'is-pro' : '';
+
+			echo "<div id='woo-buy-now-button-pro-options' class='panel woocommerce_options_panel " .  $is_pro . "'>";
+
+			echo "<h3 style='margin-bottom: 0; padding: 0 13px;'>" . esc_html__( 'Quick Buy Now Button Settings', 'woo-buy-now-button' ) . "</h3>";
+
+            echo "<p style='padding: 0 13px; margin-bottom: 15px;'>" . esc_html__( 'The following options control the Buy Now button for this product.', 'woo-buy-now-button' ) . "</p>";
+
+			woocommerce_wp_checkbox( array(
+				'id'          => 'is_buy_now_button_disable',
+				'value'       => $is_buy_now_button_disable,
+				'label'       => esc_html__( 'Disable Buy Now Button', 'woo-buy-now-button' ),
+				'description' => esc_html__( 'Disable Buy Now Button for this product.', 'woo-buy-now-button' ),
+			) );
+
+			woocommerce_wp_checkbox( array(
+				'id'          => 'is_add_to_cart_hide',
+				'value'       => $is_add_to_cart_hide,
+				'label'       => esc_html__( 'Hide Add To Cart', 'woo-buy-now-button' ),
+				'description' => esc_html__( 'Hide Add To Cart Button for this product.', 'woo-buy-now-button' ),
+			) );
+
+			// woocommerce_wp_checkbox( array(
+			// 	'id'          => 'is_quantity_hide',
+			// 	'value'       => $is_quantity_hide,
+			// 	'label'       => esc_html__( 'Hide Quantity Field', 'woo-buy-now-button' ),
+			// 	'description' => esc_html__( 'Hide Quantity Field for this product.', 'woo-buy-now-button' ),
+			// ) );
+
+			woocommerce_wp_text_input( array(
+				'id'                => 'default_qnt_number',
+				'type'              => 'number',
+				'value'             => $default_qnt_number,
+				'label'             => esc_html__( 'Default Shop Quantity', 'woo-buy-now-button' ),
+				'description'       => esc_html__( 'Set Default Quantity for this product on shop / archive page.', 'woo-buy-now-button' ),
+				'desc_tip'          => true,
+				'custom_attributes' => array(
+					'step' => 1,
+					'min'  => 1
+				)
+			) );
+
+			woocommerce_wp_text_input( array(
+				'id'          => 'buy_now_button_text',
+				'value'       => $buy_now_button_text,
+				'label'       => esc_html__( 'Button Text', 'woo-buy-now-button' ),
+				'description' => esc_html__( 'Enter Text to Show on Buy Now button for this product.', 'woo-buy-now-button' ),
+				'desc_tip'    => true,
+			) );
+
+			woocommerce_wp_select( array(
+				'id'          => 'buy_now_redirect_location',
+				'value'       => $buy_now_redirect_location,
+				'label'       => esc_html__( 'Redirect Location', 'woo-buy-now-button' ),
+				'options'     => array(
+					''         => esc_html__( 'Global', 'woo-buy-now-button' ),
+					'cart'     => esc_html__( 'Cart page', 'woo-buy-now-button' ),
+					'checkout' => esc_html__( 'Checkout Page', 'woo-buy-now-button' ),
+					'custom'   => esc_html__( 'Custom Page', 'woo-buy-now-button' )
+				),
+				'description' => esc_html__( 'Select where to redirect for this product.', 'woo-buy-now-button' ),
+				'desc_tip'    => true,
+			) );
+
+			woocommerce_wp_text_input( array(
+				'id'          => 'buy_now_redirect_custom_link',
+				'value'       => $buy_now_redirect_custom_link,
+				'label'       => esc_html__( 'Redirect Custom Link', 'woo-buy-now-button' ),
+				'description' => esc_html__( 'Enter custom link only for custom redirect like Amazon product link.', 'woo-buy-now-button' ),
+				'desc_tip'    => true,
+			) );
+
+			echo "</div>";
 		}
 	}
 }

@@ -203,7 +203,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 
 				if ( $variation_id ) {
 					// For Variable Product
-					
+
 					if ( isset( $_POST ) && ! empty( $_POST ) ) {
 						foreach ( $_POST as $name => $value ) {
 							if ( substr( $name, 0, 10 ) === 'attribute_' ) {
