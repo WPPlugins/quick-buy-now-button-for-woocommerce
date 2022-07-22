@@ -6,7 +6,7 @@ Requires at least: 4.8
 Tested up to: 6.0.1
 WC requires at least: 4.5
 WC tested up to: 6.7
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,12 @@ Redirect location (Cart page, Checkout page, or any custom link)
 
 👉 **Auto Reset the Cart When Doing Buy Now**
 
+👉 **Buy Now Button Multilingual Support**
+
+=== 🔥 Premium Features: ===
+
+[Upgrade to PRO](https://bit.ly/quickbuy-upgrade-to-pro) | [Documentation](https://wpxpress.net/docs/quick-buy-now-button-for-woocommerce/) | [Get Helps & Support](https://wpxpress.net/submit-ticket/)
+
 👉 **Replace The Add To Cart Button**
 Replace the Add to Cart button with the new Buy Now button.
 
@@ -51,6 +57,10 @@ Replace the Add to Cart button with the new Buy Now button.
 👉 **Showing Buy Now Button on Specific Product**
 
 👉 **Product level Settings for Buy Now Buttons**
+
+👉 **Many more feature are coming soon...**
+
+If you have any suggestions for improvements to this plugin, please let us know your feedback, we will try to add it.
 
 
 == Installation ==

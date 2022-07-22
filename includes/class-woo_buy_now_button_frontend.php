@@ -192,7 +192,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 			// $global_qunt	= get_option( 'wbnb_default_qnt', 1 );
 			// $quantity 		= ( $global_qunt > 1 ) ? $global_qunt : $default_qunt;
 			// $quantity 		= apply_filters( 'woo_buy_now_button_quantity', $quantity, $product_id );
-			 
+
 			$quantity  = isset( $_POST['quantity'] ) ? absint( $_POST['quantity'] ) : 1;
 
 			if ( $product_id ) {

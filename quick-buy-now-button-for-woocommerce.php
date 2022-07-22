@@ -4,7 +4,7 @@
 * Plugin URI: https://wordpress.org/plugins/quick-buy-now-button-for-woocommerce/
 * Description: Makes your customers' checkout process easier and faster and allows you to redirect customers directly to the checkout, cart or any external link for quick purchase.
 * Author: Tanvirul Haque
-* Version: 1.0.2
+* Version: 1.0.3
 * Author URI: http://wpxpress.net
 * Text Domain: woo-buy-now-button
 * Domain Path: /languages

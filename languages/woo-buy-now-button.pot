@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quick Buy Now Button for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-28 07:01+0000\n"
+"POT-Creation-Date: 2022-07-21 11:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.6.2; wp-5.9.3\n"
+"X-Loco-Version: 2.6.2; wp-6.0.1\n"
 "X-Domain: woo-buy-now-button"
 
 #: quick-buy-now-button-for-woocommerce.php:50
@@ -148,6 +148,10 @@ msgstr ""
 msgid "Global"
 msgstr ""
 
+#: includes/class-woo_buy_now_button_backend.php:66
+msgid "Go Pro"
+msgstr ""
+
 #: includes/class-woo_buy_now_button_backend.php:159
 #: includes/admin/class-woo_buy_now_button_settings.php:130
 msgid "Hide Add To Cart"
@@ -172,7 +176,7 @@ msgstr ""
 #. Description of the plugin
 msgid ""
 "Makes your customers' checkout process easier and faster and allows you to "
-"redirect customers directly to the cart, checkout, or any external link for "
+"redirect customers directly to the checkout, cart or any external link for "
 "quick purchase."
 msgstr ""
 

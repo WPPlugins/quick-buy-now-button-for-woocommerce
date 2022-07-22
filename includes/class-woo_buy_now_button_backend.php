@@ -60,11 +60,11 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Backend' ) ) {
 
 			$new_links['settings'] = sprintf( '<a href="%1$s" title="%2$s">%2$s</a>', $settings_link, esc_attr__( 'Settings', 'woo-buy-now-button' ) );
 
-			/*$pro_link = 'https://wpxpress.net/products/woocommerce-buy-now-button/';
+			$pro_link = 'http://wpxpress.net/products/quick-buy-now-button-for-woocommerce';
 
-			if ( ! class_exists( 'Woo_Disable_Variable_Price_Range_Pro' ) ) {
+			if ( ! class_exists( 'Woo_Buy_Now_Button_Pro' ) ) {
 				$new_links['go-pro'] = sprintf( '<a target="_blank" style="color: #45b450; font-weight: bold;" href="%1$s" title="%2$s">%2$s</a>', esc_url( $pro_link ), esc_attr__( 'Go Pro', 'woo-buy-now-button' ) );
-			}*/
+			}
 
 			return array_merge( $links, $new_links );
 		}
@@ -78,7 +78,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Backend' ) ) {
 			}
 
 			$report_url        = 'https://wpxpress.net/submit-ticket/';
-			$documentation_url = '#';
+			$documentation_url = 'https://wpxpress.net/docs/quick-buy-now-button-for-woocommerce/';
 
 			$row_meta['docs']    = sprintf( '<a target="_blank" href="%1$s" title="%2$s">%2$s</a>', esc_url( $documentation_url ), esc_html__( 'Documentation', 'woo-buy-now-button' ) );
 			$row_meta['support'] = sprintf( '<a target="_blank" href="%1$s">%2$s</a>', esc_url( $report_url ), esc_html__( 'Get Help &amp; Support', 'woo-buy-now-button' ) );
