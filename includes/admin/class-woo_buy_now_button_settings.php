@@ -16,6 +16,18 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
 		parent::__construct();
 	}
 
+    /**
+	 * Get own sections.
+	 *
+	 * @return array
+	 */
+	protected function get_own_sections() {
+		return array(
+			''       => __( 'General', 'woo-buy-now-button' ),
+			'button_styles' => __( 'Button Styles', 'woo-buy-now-button' )
+		);
+	}
+
 	public function output() {
 		global $current_section, $hide_save_button;
 		
@@ -23,14 +35,17 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
         $this->output_fields( $settings );
 	}
 
-	public function get_settings( $current_section = '' ) {
-        $settings = apply_filters( 'woo_buy_now_button_default_settings', array(
-            // General Section Start
+    public function get_settings_for_default_section() {
+        $settings = array(
             array(
                 'type' => 'title',
                 'id'   => 'woo_buy_now_button_default_options',
                 'title' => esc_html__( 'Quick Buy Now Button Settings', 'woo-buy-now-button' ),
-                'desc'  => '<p>' . esc_html__( 'The following options control the "Quick Buy Now Button for WooCommerce" extension.', 'woo-buy-now-button' )
+                'desc'  => '<p>' . esc_html__( 'The following options control the "Quick Buy Now Button for WooCommerce" extension.', 'woo-buy-now-button' ) . '<p>'
+                . '<p>'
+                . sprintf('<a href="%1$s" target="_blank">%2$s</a>', esc_url('https://wpxpress.net/docs/quick-buy-now-button-for-woocommerce/'), esc_html__( 'Documentation', 'woo-buy-now-button' ) ) . ' | '
+                . sprintf('<a href="%1$s" target="_blank">%2$s</a>', esc_url('https://wpxpress.net/submit-ticket/'), esc_html__( 'Get Help &amp; Support', 'woo-buy-now-button' ) )
+                . $this->get_pro_link_html() . '</p>',
             ),
 
             array(
@@ -175,14 +190,120 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                 'is_pro'  => true,
             ),
 
-            // General Section End
+            // Section End
             array(
                 'type' => 'sectionend',
                 'id'   => 'woo_buy_now_button_default_options'
             ),
-        ) );
+        );
 
-        return apply_filters( 'woocommerce_get_settings_woo-buy-now-button', $settings, $current_section );
+        $settings = apply_filters( 'woo_buy_now_button_default_settings_fields', $settings );
+        return apply_filters( 'woo_buy_now_button_default_settings', $settings );
+    }
+
+    public function get_settings_for_button_styles_section() {
+        $settings = array(
+            array(
+                'type' => 'title',
+                'id'   => 'woo_buy_now_button_styles_options',
+                'title' => esc_html__( 'Buy Now Button Styles', 'woo-buy-now-button' ),
+            ),
+
+            array(
+                'id'      => 'wbnb_button_style',
+                'type'    => 'select',
+                'class'    => 'wc-enhanced-select',
+                'title'   => esc_html__( 'Button Styles', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Choose button style.', 'woo-buy-now-button' ),
+                'default' => 'default',
+                'options'  => array(
+                    'default'    => esc_html__( 'Default Style', 'woo-buy-now-button' ),
+                    'custom' => esc_html__( 'Custom Style', 'woo-buy-now-button' ),
+                ),
+            ),
+
+            array(
+                'id'      => 'wbnb_button_color',
+                'type'    => 'color',
+                'title'   => esc_html__( 'Text Color', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Set button text color.', 'woo-buy-now-button' ),
+            ),
+
+            array(
+                'id'      => 'wbnb_button_background',
+                'type'    => 'color',
+                'title'   => esc_html__( 'Text Background Color', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Set button background color.', 'woo-buy-now-button' ),
+            ),
+
+            array(
+                'id'      => 'wbnb_button_border_color',
+                'type'    => 'color',
+                'title'   => esc_html__( 'Border Color', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Set button border color.', 'woo-buy-now-button' ),
+            ),
+
+            array(
+                'id'      => 'wbnb_button_border_size',
+                'type'    => 'number',
+                'title'   => esc_html__( 'Border size', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Set button border size in px.', 'woo-buy-now-button' ),
+                'css'     => 'width:60px;',
+                'custom_attributes' => array(
+                    'min'  => 1,
+                    'max'  => 100,
+                    'step' => 1,
+                ),
+            ),
+
+            array(
+                'id'      => 'wbnb_button_border_radius',
+                'type'    => 'number',
+                'title'   => esc_html__( 'Border Radius', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Set button border radius in px.', 'woo-buy-now-button' ),
+                'css'     => 'width:60px;',
+                'custom_attributes' => array(
+                    'min'  => 1,
+                    'max'  => 10,
+                    'step' => 1,
+                ),
+            ),
+
+            array(
+                'id'      => 'wbnb_button_font_size',
+                'type'    => 'number',
+                'title'   => esc_html__( 'Font size', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Set font size in px.', 'woo-buy-now-button' ),
+                'css'     => 'width:60px;',
+                'custom_attributes' => array(
+                    'min'  => 1,
+                    'step' => 1,
+                ),
+            ),
+
+            array(
+                'id'      => 'wbnb_button_margin',
+                'type'    => 'dimensions',
+                'title'   => esc_html__( 'Margin', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Set margin value in px.', 'woo-buy-now-button' ),
+            ),
+
+            array(
+                'id'      => 'wbnb_button_padding',
+                'type'    => 'dimensions',
+                'title'   => esc_html__( 'Padding', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Set padding value in px.', 'woo-buy-now-button' ),
+            ),
+
+            // Section End
+            array(
+                'type' => 'sectionend',
+                'id'   => 'woo_buy_now_button_styles_options'
+            ),
+        );
+
+        $settings = apply_filters( 'woo_buy_now_button_styles_settings_fields', $settings );
+        return apply_filters( 'woo_buy_now_button_styles_settings', $settings );
     }
 		
     public function output_fields( $options ) {
@@ -332,7 +453,7 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                                 id="<?php echo esc_attr( $value['id'] ); ?>"
                                 type="text"
                                 dir="ltr"
-                                style="<?php echo esc_attr( $value['css'] ); ?>"
+                                style="<?php echo esc_attr( $value['css'] ); ?> width: 80px;"
                                 value="<?php echo esc_attr( $option_value ); ?>"
                                 class="<?php echo esc_attr( $value['class'] ); ?>colorpick"
                                 placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
@@ -515,6 +636,79 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                     }
                     break;
 
+                case 'dimensions':
+                    $option_value = $value['value'];
+                    ?>
+
+                    <tr class="<?php echo esc_attr( $class ) ?>" valign="top">
+                        <th scope="row" class="titledesc">
+                            <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
+                        </th>
+
+                        <td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
+                            <label for="<?php echo esc_attr( $value['id'] ); ?>_top" style="display: inline-block">Top
+                                <input
+                                    name="<?php echo esc_attr( $value['id'] ); ?>[top]"
+                                    id="<?php echo esc_attr( $value['id'] ); ?>_top"
+                                    type="number"
+                                    style="width: 60px; display: block"
+                                    value="<?php echo esc_attr( $option_value['top'] ); ?>"
+                                    class="<?php echo esc_attr( $value['class'] ); ?>"
+                                    placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
+                                    step="1"
+                                    min="0"
+                                />
+                            </label>
+
+                            <label for="<?php echo esc_attr( $value['id'] ); ?>_right" style="display: inline-block">Right
+                                <input
+                                    name="<?php echo esc_attr( $value['id'] ); ?>[right]"
+                                    id="<?php echo esc_attr( $value['id'] ); ?>_right"
+                                    type="number"
+                                    style="width: 60px; display: block"
+                                    value="<?php echo esc_attr( $option_value['right'] ); ?>"
+                                    class="<?php echo esc_attr( $value['class'] ); ?>"
+                                    placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
+                                    step="1"
+                                    min="0"
+                                />
+                            </label>
+
+                            <label for="<?php echo esc_attr( $value['id'] ); ?>_bottom" style="display: inline-block">Bottom
+                                <input
+                                    name="<?php echo esc_attr( $value['id'] ); ?>[bottom]"
+                                    id="<?php echo esc_attr( $value['id'] ); ?>_bottom"
+                                    type="number"
+                                    style="width: 60px; display: block"
+                                    value="<?php echo esc_attr( $option_value['bottom'] ); ?>"
+                                    class="<?php echo esc_attr( $value['class'] ); ?>"
+                                    placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
+                                    step="1"
+                                    min="0"
+                                />
+                            </label>
+
+                            <label for="<?php echo esc_attr( $value['id'] ); ?>_left" style="display: inline-block">Left
+                                <input
+                                    name="<?php echo esc_attr( $value['id'] ); ?>[left]"
+                                    id="<?php echo esc_attr( $value['id'] ); ?>_left"
+                                    type="number"
+                                    style="width: 60px; display: block"
+                                    value="<?php echo esc_attr( $option_value['left'] ); ?>"
+                                    class="<?php echo esc_attr( $value['class'] ); ?>"
+                                    placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
+                                    step="1"
+                                    min="0"
+                                />
+                            </label>
+
+                            <?php echo wp_kses_post( $description ); ?>
+                        </td>
+                    </tr>
+
+                    <?php
+                    break;
+
                 // Default: run an action.
                 default:
                     do_action( 'woocommerce_admin_field_' . $value['type'], $value );
@@ -564,6 +758,16 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
         }
 
         return $lists;
+    }
+
+    public function get_pro_link_html() {
+        if ( ! function_exists( 'woo_buy_now_button_pro' ) ) {
+            $html = ' | ' . sprintf('<a href="%1$s" target="_blank" style="color:#d63638"><b>%2$s</b></a>', esc_url('https://wpxpress.net/products/quick-buy-now-button-for-woocommerce/'), __( 'Get Pro Features', 'woo-buy-now-button' ) );
+
+            return $html;
+        }
+
+        return '';
     }
 }
 

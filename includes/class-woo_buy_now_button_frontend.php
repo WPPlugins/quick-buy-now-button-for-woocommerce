@@ -28,7 +28,11 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 		}
 
 		protected function hooks() {
-			add_action( 'init', array( $this, 'buy_now_button_submit' ) );
+			add_action( 'template_redirect', array( $this, 'buy_now_button_submit' ) );
+
+			if ( 'custom' == get_option( 'wbnb_button_style', 'default' ) ) {
+				add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 99 );
+			}
 
 			if ( 'yes' == get_option( 'wbnb_enable_button_single', 'yes' ) ) {
 				$this->button_position_single();
@@ -40,6 +44,71 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 		}
 
 		protected function init() {
+		}
+
+		/**
+		 * Enqueue Scripts
+		 */
+		public function enqueue_scripts() {
+			if ( ! is_woocommerce() ) {
+				return;
+			}
+
+			$text_color       = get_option( 'wbnb_button_color' );
+			$background_color = get_option( 'wbnb_button_background' );
+			$border_color     = get_option( 'wbnb_button_border_color' );
+			$border_size      = get_option( 'wbnb_button_border_size' );
+			$border_radius    = get_option( 'wbnb_button_border_radius' );
+			$font_size        = get_option( 'wbnb_button_font_size' );
+			$margin           = get_option( 'wbnb_button_margin' );
+			$padding          = get_option( 'wbnb_button_padding' );
+
+			$custom_css = ".woocommerce a.button.wc-buy-now-btn, .woocommerce button.button.wc-buy-now-btn, .woocommerce input.button.wc-buy-now-btn { ";
+
+			if ( ! empty( $text_color ) ) {
+				$custom_css .= 'color: ' . $text_color . ';';
+			}
+
+			if ( ! empty( $background_color ) ) {
+				$custom_css .= 'background-color: ' . $background_color . ';';
+			}
+
+			if ( ! empty( $border_color ) ) {
+				$custom_css .= 'border-color: ' . $border_color . ';';
+			}
+
+			if ( ! empty( $border_size ) ) {
+				$custom_css .= 'border-width: ' . absint( $border_size ) . 'px;';
+				$custom_css .= 'border-style: solid;';
+			}
+
+			if ( ! empty( $border_radius ) ) {
+				$custom_css .= 'border-radius: ' . absint( $border_radius ) . 'px;';
+			}
+
+			if ( ! empty( $font_size ) ) {
+				$custom_css .= 'font-size: ' . absint( $font_size ) . 'px;';
+			}
+
+			if ( is_array( $margin ) ) {
+				foreach ( $margin as $key => $value ) {
+					if ( isset( $margin[ $key ] ) && $value !== '' ) {
+						$custom_css .= 'margin-' . $key . ': ' . absint( $value ) . 'px;';
+					}
+				}
+			}
+
+			if ( is_array( $padding ) ) {
+				foreach ( $padding as $key => $value ) {
+					if ( isset( $padding[ $key ] ) && $value !== '' ) {
+						$custom_css .= 'padding-' . $key . ': ' . absint( $value ) . 'px;';
+					}
+				}
+			}
+
+			$custom_css .= " }";
+
+			wp_add_inline_style( 'woocommerce-inline', $custom_css );
 		}
 
 		/**
@@ -132,13 +201,13 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 			$product_id        = $product->get_ID();
 			$button_class      = apply_filters( 'woo_buy_now_button_class_arcive', 'wc-buy-now-btn wc-buy-now-btn-archive button add_to_cart_button', $product_id );
 			$button_text       = apply_filters( 'woo_buy_now_button_text_archive', get_option( 'wbnb_button_text', 'Buy Now' ), $product_id );
-			$quantity 			= apply_filters( 'woo_buy_now_button_quantity', get_option( 'wbnb_default_qnt', 1 ), $product_id );
+			$quantity          = apply_filters( 'woo_buy_now_button_quantity', get_option( 'wbnb_default_qnt', 1 ), $product_id );
 			$redirect_location = apply_filters( 'woo_buy_now_redirect_location', get_option( 'wbnb_redirect_location', 'checkout' ), $product_id );
 			$custom_url        = apply_filters( 'woo_buy_now_redirect_custom_url', get_option( 'wbnb_custom_redirect_url', '' ), $product_id );
 
-			// Check quantity is not bigger then stock 
+			// Check quantity is not bigger then stock
 			if ( $product->get_manage_stock() ) {
-				$stock_quantity = $product->get_stock_quantity(); // get product stock quantity
+				$stock_quantity        = $product->get_stock_quantity(); // get product stock quantity
 				$is_backorders_allowed = $product->backorders_allowed(); // get product backorder allowed
 
 				if ( $stock_quantity < $quantity && ! $is_backorders_allowed ) {
@@ -163,8 +232,8 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 
 				$redirect_url = add_query_arg(
 					array(
-						'add-to-cart' => $product_id,
-						'quantity'    => intval( $quantity )
+						'wc-quick-buy-now' => $product_id,
+//                        'quantity'    => intval( $quantity )
 					),
 					$redirect_url
 				);
@@ -179,21 +248,20 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 		 * Button Submit Action Handler for Single Product Page Button
 		 */
 		public function buy_now_button_submit() {
-			if ( ! isset( $_POST['wc-quick-buy-now'] ) ) {
+			if ( ! isset( $_REQUEST['wc-quick-buy-now'] ) ) {
 				return false;
 			}
 
-			$product_id   	= isset( $_POST['wc-quick-buy-now'] ) ? absint( $_POST['wc-quick-buy-now'] ) : '';
-			$variation_id 	= isset( $_POST['variation_id'] ) ? absint( $_POST['variation_id'] ) : '';
-			$redirect_url 	= $this->button_redirect_location( $product_id );
-			$variation    	= [];
-
-			// $default_qunt	= isset( $_POST['quantity'] ) ? $_POST['quantity'] : 1;
+			// $default_qunt	= isset( $_REQUEST['quantity'] ) ? $_REQUEST['quantity'] : 1;
 			// $global_qunt	= get_option( 'wbnb_default_qnt', 1 );
 			// $quantity 		= ( $global_qunt > 1 ) ? $global_qunt : $default_qunt;
 			// $quantity 		= apply_filters( 'woo_buy_now_button_quantity', $quantity, $product_id );
 
-			$quantity  = isset( $_POST['quantity'] ) ? absint( $_POST['quantity'] ) : 1;
+			$quantity     = isset( $_REQUEST['quantity'] ) ? absint( $_REQUEST['quantity'] ) : 1;
+			$product_id   = isset( $_REQUEST['wc-quick-buy-now'] ) ? absint( $_REQUEST['wc-quick-buy-now'] ) : '';
+			$variation_id = isset( $_REQUEST['variation_id'] ) ? absint( $_REQUEST['variation_id'] ) : '';
+			$variation    = [];
+			$redirect_url = $this->button_redirect_location( $product_id );
 
 			if ( $product_id ) {
 				// Auto reset cart before buy now
@@ -203,51 +271,58 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 
 				if ( $variation_id ) {
 					// For Variable Product
-
-					if ( isset( $_POST ) && ! empty( $_POST ) ) {
-						foreach ( $_POST as $name => $value ) {
+					if ( isset( $_REQUEST ) && ! empty( $_REQUEST ) ) {
+						foreach ( $_REQUEST as $name => $value ) {
 							if ( substr( $name, 0, 10 ) === 'attribute_' ) {
 								$variation[ $name ] = esc_html( $value );
 							}
 						}
 					}
 
-					$query_args = array(
-						'add-to-cart'  => $product_id,
-						'product_id'   => $product_id,
-						'quantity'     => $quantity,
-						'variation_id' => $variation_id,
-					);
-
-					$query_args   = array_merge( $query_args, $variation );
-					$redirect_url = add_query_arg( $query_args, $redirect_url );
-
-					wp_safe_redirect( $redirect_url );
-					exit;
-				} else {
-					$query_args = array(
-						'add-to-cart' => $product_id,
-						'product_id'  => $product_id,
-					);
-
-					// Example: Group Product Quantity
-					if ( is_array( $quantity ) ) {
-						$quantity_arg = [];
-
-						foreach ( $quantity as $key => $value ) {
-							$quantity_arg["quantity[$key]"] = $value;
-						}
-
-						$query_args = array_merge( $query_args, $quantity_arg );
-					} else {
-						$query_args = array_merge( $query_args, array( 'quantity' => $quantity ) );
+					if ( 'yes' == get_option( 'wbnb_reset_cart', 'no' ) ) {
+						WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation );
 					}
 
-					$redirect_url = add_query_arg( $query_args, $redirect_url );
+//                    $query_args = array(
+//                        'add-to-cart'  => $product_id,
+//                        'product_id'   => $product_id,
+//                        'quantity'     => $quantity,
+//                        'variation_id' => $variation_id,
+//                    );
+//
+//                    $query_args   = array_merge( $query_args, $variation );
+//                    $redirect_url = add_query_arg( $query_args, $redirect_url );
+//
+//                    wp_safe_redirect( $redirect_url );
+//                    exit;
+				} else {
+					WC()->cart->add_to_cart( $product_id, $quantity );
 
-					wp_safe_redirect( $redirect_url );
-					exit;
+//                    $query_args = array(
+//                        'add-to-cart' => $product_id,
+//                        'product_id'  => $product_id,
+//                    );
+//
+//                    // Example: Group Product Quantity
+//                    if ( is_array( $quantity ) ) {
+//                        $quantity_arg = [];
+//
+//                        error_log(print_r($quantity));
+//
+//                        foreach ( $quantity as $key => $value ) {
+//                            $quantity_arg["quantity[$key]"] = $value;
+//                        }
+//
+//                        $query_args = array_merge( $query_args, $quantity_arg );
+//                    } else {
+//                        $query_args = array_merge( $query_args, array( 'quantity' => $quantity ) );
+//                    }
+//
+//                    $redirect_url = add_query_arg( $query_args, $redirect_url );
 				}
+
+				wp_safe_redirect( $redirect_url );
+				exit;
 			}
 		}
 	}
