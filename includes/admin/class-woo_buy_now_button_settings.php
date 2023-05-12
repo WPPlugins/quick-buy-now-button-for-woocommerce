@@ -212,13 +212,13 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
             array(
                 'id'      => 'wbnb_button_style',
                 'type'    => 'select',
-                'class'    => 'wc-enhanced-select',
+                'class'   => 'wc-enhanced-select',
                 'title'   => esc_html__( 'Button Styles', 'woo-buy-now-button' ),
                 'desc'    => esc_html__( 'Choose button style.', 'woo-buy-now-button' ),
                 'default' => 'default',
                 'options'  => array(
-                    'default'    => esc_html__( 'Default Style', 'woo-buy-now-button' ),
-                    'custom' => esc_html__( 'Custom Style', 'woo-buy-now-button' ),
+                    'default'   => esc_html__( 'Default Style', 'woo-buy-now-button' ),
+                    'custom'    => esc_html__( 'Custom Style', 'woo-buy-now-button' ),
                 ),
             ),
 
@@ -227,6 +227,7 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                 'type'    => 'color',
                 'title'   => esc_html__( 'Text Color', 'woo-buy-now-button' ),
                 'desc'    => esc_html__( 'Set button text color.', 'woo-buy-now-button' ),
+                'default' => ''
             ),
 
             array(
@@ -234,6 +235,8 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                 'type'    => 'color',
                 'title'   => esc_html__( 'Text Background Color', 'woo-buy-now-button' ),
                 'desc'    => esc_html__( 'Set button background color.', 'woo-buy-now-button' ),
+                'default' => ''
+
             ),
 
             array(
@@ -241,6 +244,8 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                 'type'    => 'color',
                 'title'   => esc_html__( 'Border Color', 'woo-buy-now-button' ),
                 'desc'    => esc_html__( 'Set button border color.', 'woo-buy-now-button' ),
+                'default' => ''
+
             ),
 
             array(
@@ -254,6 +259,7 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                     'max'  => 100,
                     'step' => 1,
                 ),
+                'default' => ''
             ),
 
             array(
@@ -267,6 +273,7 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                     'max'  => 10,
                     'step' => 1,
                 ),
+                'default' => ''
             ),
 
             array(
@@ -279,6 +286,7 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                     'min'  => 1,
                     'step' => 1,
                 ),
+                'default' => ''
             ),
 
             array(
@@ -286,6 +294,7 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                 'type'    => 'dimensions',
                 'title'   => esc_html__( 'Margin', 'woo-buy-now-button' ),
                 'desc'    => esc_html__( 'Set margin value in px.', 'woo-buy-now-button' ),
+                'default' => array( 'top' => '', 'right' => '', 'bottom' => '', 'left' => '' )
             ),
 
             array(
@@ -293,6 +302,7 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                 'type'    => 'dimensions',
                 'title'   => esc_html__( 'Padding', 'woo-buy-now-button' ),
                 'desc'    => esc_html__( 'Set padding value in px.', 'woo-buy-now-button' ),
+                'default' => array( 'top' => '', 'right' => '', 'bottom' => '', 'left' => '' )
             ),
 
             // Section End

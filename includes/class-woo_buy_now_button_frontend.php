@@ -226,6 +226,9 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 				// Auto reset cart before buy now
 				if ( 'yes' == get_option( 'wbnb_reset_cart', 'no' ) ) {
 					WC()->cart->empty_cart();
+
+					// To clear cart session, (By the way, To clear the session as well we can simply add true param to the empty_cart( true ) method.)
+					// WC()->session->set('cart', array());
 				}
 
 				$redirect_url = $this->button_redirect_location( $product_id );
