@@ -41,11 +41,11 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                 'type' => 'title',
                 'id'   => 'woo_buy_now_button_default_options',
                 'title' => esc_html__( 'Quick Buy Now Button Settings', 'woo-buy-now-button' ),
-                'desc'  => '<p>' . esc_html__( 'The following options control the "Quick Buy Now Button for WooCommerce" extension.', 'woo-buy-now-button' ) . '<p>'
-                . '<p>'
-                . sprintf('<a href="%1$s" target="_blank">%2$s</a>', esc_url('https://wpxpress.net/docs/quick-buy-now-button-for-woocommerce/'), esc_html__( 'Documentation', 'woo-buy-now-button' ) ) . ' | '
+                'desc'  => '<p>' . esc_html__( 'The following options control the "Quick Buy Now Button for WooCommerce" extension.', 'woo-buy-now-button' ) . '</p>'
+                . '<p>' . sprintf('<a href="%1$s" target="_blank">%2$s</a>', esc_url('https://wpxpress.net/docs/quick-buy-now-button-for-woocommerce/'), esc_html__( 'Documentation', 'woo-buy-now-button' ) ) . ' | '
                 . sprintf('<a href="%1$s" target="_blank">%2$s</a>', esc_url('https://wpxpress.net/submit-ticket/'), esc_html__( 'Get Help &amp; Support', 'woo-buy-now-button' ) )
-                . $this->get_pro_link_html() . '</p>',
+                . $this->get_pro_link_html() . ' | ' 
+                .sprintf('<a href="%1$s" target="_blank" style="text-decoration: none; font-weight:bold;">%2$s</a>', esc_url( 'https://wordpress.org/support/plugin/quick-buy-now-button-for-woocommerce/reviews/#new-post' ), esc_html__( 'Leave a review here ⭐️⭐️⭐️⭐️⭐️', 'recaptcha-for-woocommerce' ) ).'</p>',
             ),
 
             array(

@@ -78,7 +78,7 @@ If you have any suggestions for improvements to this plugin, please let us know 
 = Most useful WooCommerce plugins for your store =
 
 * [Variation Price Display For WooCommerce](https://wordpress.org/plugins/disable-variable-product-price-range-show-only-lowest-price-in-variable-products/)
-* [Add Quantity Field on Shop Page for WooCommerce](https://wordpress.org/plugins/quick-buy-now-button-for-woocommerce/)
+* [Add Quantity Field on Shop Page for WooCommerce](https://wordpress.org/plugins/add-quantity-field-on-shop-page-for-woocommerce/)
 
 
 == Installation ==
@@ -110,6 +110,10 @@ If you are unable to use any of the methods due to internet connectivity and fil
 7. Activate the plugin.
 
 == Changelog ==
+
+= 1.0.8 =
+* Update - Settings
+* Update - Readme
 
 = 1.0.7 =
 * Add - WordPress 6.2 compatibility
