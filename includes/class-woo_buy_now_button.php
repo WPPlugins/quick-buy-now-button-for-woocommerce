@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( 'Woo_Buy_Now_Button' ) ) {
 	class Woo_Buy_Now_Button {
 
-		protected $_version = '1.0.8';
+		protected $_version = WOO_BUY_NOW_BUTTON_PLUGIN_VERSION;
 
 		protected static $_instance = null;
 

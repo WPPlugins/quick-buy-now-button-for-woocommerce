@@ -4,20 +4,23 @@
 * Plugin URI: https://wordpress.org/plugins/quick-buy-now-button-for-woocommerce/
 * Description: Makes your customers' checkout process easier and faster and allows you to redirect customers directly to the checkout, cart or any external link for quick purchase.
 * Author: Tanvirul Haque
-* Version: 1.0.8
+* Version: 1.0.9
 * Author URI: http://wpxpress.net
 * Text Domain: woo-buy-now-button
 * Domain Path: /languages
 * Requires PHP: 5.6
 * Requires at least: 4.8
 * Tested up to: 6.2
-* WC tested up to: 7.7
+* WC tested up to: 7.8
 * WC requires at least: 4.6
 * License: GPLv2+
 */
 
-// Don't call the file directly
 defined( 'ABSPATH' ) or die( 'Keep Silent' );
+
+if ( ! defined( 'WOO_BUY_NOW_BUTTON_PLUGIN_VERSION' ) ) {
+    define( 'WOO_BUY_NOW_BUTTON_PLUGIN_VERSION', '1.0.9' );
+}
 
 if ( ! defined( 'WOO_BUY_NOW_BUTTON_PLUGIN_FILE' ) ) {
 	define( 'WOO_BUY_NOW_BUTTON_PLUGIN_FILE', __FILE__ );
@@ -71,3 +74,14 @@ function woo_buy_now_button() {
 }
 
 add_action( 'plugins_loaded', 'woo_buy_now_button' );
+
+/**
+ * Supporting WooCommerce High-Performance Order Storage
+ */
+function woo_buy_now_button_hpos_compatibility() {
+    if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+    	\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+    }
+}
+
+add_action( 'before_woocommerce_init', 'woo_buy_now_button_hpos_compatibility' );
