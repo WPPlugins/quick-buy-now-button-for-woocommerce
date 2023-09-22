@@ -52,21 +52,30 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Backend' ) ) {
 		 * Plugin Action Links
 		 */
 		public function plugin_action_links( $links ) {
-			$new_links     = array();
-			$settings_link = esc_url( add_query_arg( array(
-				'page' => 'wc-settings',
-				'tab'  => 'woo-buy-now-button',
-			), admin_url( 'admin.php' ) ) );
+			$settings_link = array(
+            	'settings' => sprintf( 
+            		'<a href="%1$s" title="%2$s">%2$s</a>', 
+            		esc_url( add_query_arg( array(
+						'page'    => 'wc-settings',
+		                'tab'     => 'woo-buy-now-button'
+		            ), admin_url( 'admin.php' ) ) ), 
+            		esc_attr__( 'Settings', 'woo-buy-now-button' ) 
+            	)
+            );
 
-			$new_links['settings'] = sprintf( '<a href="%1$s" title="%2$s">%2$s</a>', $settings_link, esc_attr__( 'Settings', 'woo-buy-now-button' ) );
+            $pro_link = array(
+            	'go-pro' => sprintf( 
+            		'<a target="_blank" style="color: #45b450; font-weight: bold;" href="%1$s" title="%2$s">%2$s</a>', 
+            		esc_url( 'https://wpxpress.net/products/quick-buy-now-button-for-woocommerce/' ), 
+            		esc_attr__( 'Go Pro', 'woo-buy-now-button' ) 
+            	)
+            );
 
-			$pro_link = 'http://wpxpress.net/products/quick-buy-now-button-for-woocommerce';
+            if ( woo_buy_now_button()->is_pro() ) {
+            	$pro_link = array();
+            }
 
-			if ( ! class_exists( 'Woo_Buy_Now_Button_Pro' ) ) {
-				$new_links['go-pro'] = sprintf( '<a target="_blank" style="color: #45b450; font-weight: bold;" href="%1$s" title="%2$s">%2$s</a>', esc_url( $pro_link ), esc_attr__( 'Go Pro', 'woo-buy-now-button' ) );
-			}
-
-			return array_merge( $links, $new_links );
+			return array_merge( $settings_link, $links, $pro_link );
 		}
 
 		/**

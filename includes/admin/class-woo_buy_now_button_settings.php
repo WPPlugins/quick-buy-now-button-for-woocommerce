@@ -51,17 +51,18 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
             array(
                 'id'      => 'wbnb_enable_button_single',
                 'type'    => 'checkbox',
-                'title'   => esc_html__( 'Enable Button on Single', 'woo-buy-now-button' ),
-                'desc'    => esc_html__( 'Show Buy Now Button on Single Product Page.', 'woo-buy-now-button' ),
+                'title'   => esc_html__( 'Enable Button on', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Single Product Page.', 'woo-buy-now-button' ),
                 'default' => 'yes',
+                'checkboxgroup' => 'start',
             ),
 
             array(
-                'title'   => esc_html__( 'Enable Button on Shop', 'woo-buy-now-button' ),
+                'id'      => 'wbnb_enable_button_archive',
                 'type'    => 'checkbox',
+                'desc'    => esc_html__( 'Shop / Archive Page.', 'woo-buy-now-button' ),
                 'default' => 'yes',
-                'desc'    => esc_html__( 'Show Buy Now Button on Shop / Archive Page.', 'woo-buy-now-button' ),
-                'id'      => 'wbnb_enable_button_archive'
+                'checkboxgroup' => 'end',
             ),
 
             array(

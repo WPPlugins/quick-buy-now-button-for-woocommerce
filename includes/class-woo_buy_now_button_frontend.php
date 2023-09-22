@@ -25,14 +25,13 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 		}
 
 		protected function includes() {
+			include_once dirname( __FILE__ ) . '/themes-support.php';
 		}
 
 		protected function hooks() {
 			add_action( 'template_redirect', array( $this, 'buy_now_button_submit' ) );
 
-			if ( 'custom' == get_option( 'wbnb_button_style', 'default' ) ) {
-				add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 99 );
-			}
+			add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 99 );
 
 			if ( 'yes' == get_option( 'wbnb_enable_button_single', 'yes' ) ) {
 				$this->button_position_single();
@@ -50,6 +49,10 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 		 * Enqueue Scripts
 		 */
 		public function enqueue_scripts() {
+			if ( 'custom' != get_option( 'wbnb_button_style', 'default' ) ) {
+				return;
+			}
+
 			if ( ! is_woocommerce() ) {
 				return;
 			}
@@ -66,34 +69,34 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 			$custom_css = ".woocommerce a.button.wc-buy-now-btn, .woocommerce button.button.wc-buy-now-btn, .woocommerce input.button.wc-buy-now-btn { ";
 
 			if ( ! empty( $text_color ) ) {
-				$custom_css .= 'color: ' . $text_color . ';';
+				$custom_css .= 'color: ' . $text_color . ' !important;';
 			}
 
 			if ( ! empty( $background_color ) ) {
-				$custom_css .= 'background-color: ' . $background_color . ';';
+				$custom_css .= 'background-color: ' . $background_color . ' !important;';
 			}
 
 			if ( ! empty( $border_color ) ) {
-				$custom_css .= 'border-color: ' . $border_color . ';';
+				$custom_css .= 'border-color: ' . $border_color . ' !important;';
 			}
 
 			if ( ! empty( $border_size ) ) {
-				$custom_css .= 'border-width: ' . absint( $border_size ) . 'px;';
+				$custom_css .= 'border-width: ' . absint( $border_size ) . 'px !important;';
 				$custom_css .= 'border-style: solid;';
 			}
 
 			if ( ! empty( $border_radius ) ) {
-				$custom_css .= 'border-radius: ' . absint( $border_radius ) . 'px;';
+				$custom_css .= 'border-radius: ' . absint( $border_radius ) . 'px !important;';
 			}
 
 			if ( ! empty( $font_size ) ) {
-				$custom_css .= 'font-size: ' . absint( $font_size ) . 'px;';
+				$custom_css .= 'font-size: ' . absint( $font_size ) . 'px !important;';
 			}
 
 			if ( is_array( $margin ) ) {
 				foreach ( $margin as $key => $value ) {
 					if ( isset( $margin[ $key ] ) && $value !== '' ) {
-						$custom_css .= 'margin-' . $key . ': ' . absint( $value ) . 'px;';
+						$custom_css .= 'margin-' . $key . ': ' . absint( $value ) . 'px !important;';
 					}
 				}
 			}
@@ -101,7 +104,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 			if ( is_array( $padding ) ) {
 				foreach ( $padding as $key => $value ) {
 					if ( isset( $padding[ $key ] ) && $value !== '' ) {
-						$custom_css .= 'padding-' . $key . ': ' . absint( $value ) . 'px;';
+						$custom_css .= 'padding-' . $key . ': ' . absint( $value ) . 'px !important;';
 					}
 				}
 			}
@@ -233,13 +236,13 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 
 				$redirect_url = $this->button_redirect_location( $product_id );
 
-				$redirect_url = add_query_arg(
-					array(
-						'wc-quick-buy-now' => $product_id,
-//                        'quantity'    => intval( $quantity )
-					),
-					$redirect_url
-				);
+                $redirect_url = add_query_arg(
+                    array(
+                        'wc-quick-buy-now' => $product_id,
+                        'quantity' => intval( $quantity )
+                    ),
+                    $redirect_url
+                );
 
 				return printf( '<a href="%s" data-quantity="%s" class="%s" data-product_id="%s" rel="nofollow">%s</a>', esc_url( $redirect_url ), intval( $quantity ), esc_attr( $button_class ), $product_id, esc_html__( $button_text, 'woo-buy-now-button' ) );
 			}

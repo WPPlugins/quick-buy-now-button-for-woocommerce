@@ -3,9 +3,9 @@ Contributors: tanvirul
 Tags: buy now, buy now button, quick buy, woocommerce quick buy, woocommerce direct checkout
 Requires PHP: 5.6
 Requires at least: 4.8
-Tested up to: 6.2
+Tested up to: 6.3
 WC requires at least: 4.5
-WC tested up to: 7.8
+WC tested up to: 8.1
 Stable tag: trunk
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -110,6 +110,14 @@ If you are unable to use any of the methods due to internet connectivity and fil
 7. Activate the plugin.
 
 == Changelog ==
+
+= 1.0.10 =
+* Add - WordPress 6.3+ compatibility
+* Add - WooCommerce 8.1+ compatibility
+* Add - Astra theme compatibility
+* Fix - Styles enqueue
+* Update - Admin settings option
+* Update - Plugin action link
 
 = 1.0.9 =
 * Add - WooCommerce 7.8 compatibility

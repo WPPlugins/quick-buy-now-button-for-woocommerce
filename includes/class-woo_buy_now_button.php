@@ -49,6 +49,9 @@ if ( ! class_exists( 'Woo_Buy_Now_Button' ) ) {
 
 		public function hooks() {
 			add_action( 'init', array( $this, 'language' ), 1 );
+
+			
+			// remove_action( 'woocommerce_after_shop_loop_item', array( $this->get_frontend(), 'buy_now_button_archive'), 11 );
 		}
 
 		public function init() {
