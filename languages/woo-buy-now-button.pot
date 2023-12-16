@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quick Buy Now Button for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-09-22 05:00+0000\n"
+"POT-Creation-Date: 2023-01-27 08:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -16,161 +16,165 @@ msgstr ""
 "X-Loco-Version: 2.6.3; wp-6.1.1\n"
 "X-Domain: woo-buy-now-button"
 
-#: quick-buy-now-button-for-woocommerce.php:53
+#: quick-buy-now-button-for-woocommerce.php:50
 msgid "<strong>Quick Buy Now Button for WooCommerce</strong> is an add-on of "
-msgstr ""
-
-#: includes/admin/class-woo_buy_now_button_settings.php:77
-#: includes/admin/class-woo_buy_now_button_settings.php:90
-msgid "After Add to Cart Button"
-msgstr ""
-
-#: includes/admin/class-woo_buy_now_button_settings.php:138
-msgid "Auto Reset Cart"
 msgstr ""
 
 #: includes/admin/class-woo_buy_now_button_settings.php:76
 #: includes/admin/class-woo_buy_now_button_settings.php:89
+msgid "After Add to Cart Button"
+msgstr ""
+
+#: includes/admin/class-woo_buy_now_button_settings.php:137
+msgid "Auto Reset Cart"
+msgstr ""
+
+#: includes/admin/class-woo_buy_now_button_settings.php:75
+#: includes/admin/class-woo_buy_now_button_settings.php:88
 msgid "Before Add to Cart Button"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:246
+#: includes/admin/class-woo_buy_now_button_settings.php:242
 msgid "Border Color"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:269
+#: includes/admin/class-woo_buy_now_button_settings.php:262
 msgid "Border Radius"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:255
+#: includes/admin/class-woo_buy_now_button_settings.php:249
 msgid "Border size"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:82
+#: includes/admin/class-woo_buy_now_button_settings.php:81
 msgid "Button Position on Shop"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:72
+#: includes/admin/class-woo_buy_now_button_settings.php:71
 msgid "Button Position on Single"
 msgstr ""
 
 #: includes/admin/class-woo_buy_now_button_settings.php:27
-#: includes/admin/class-woo_buy_now_button_settings.php:217
+#: includes/admin/class-woo_buy_now_button_settings.php:216
 msgid "Button Styles"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:195
-#: includes/admin/class-woo_buy_now_button_settings.php:118
+#: includes/class-woo_buy_now_button_backend.php:186
+#: includes/admin/class-woo_buy_now_button_settings.php:117
 msgid "Button Text"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:112
-#: includes/class-woo_buy_now_button_backend.php:130
+#: includes/class-woo_buy_now_button_backend.php:103
+#: includes/class-woo_buy_now_button_backend.php:121
 #: includes/admin/class-woo_buy_now_button_settings.php:14
 msgid "Buy Now Button"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:111
+#: includes/class-woo_buy_now_button_backend.php:102
 msgid "Buy Now Button Settings"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:210
+#: includes/admin/class-woo_buy_now_button_settings.php:209
 msgid "Buy Now Button Styles"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:103
+#: includes/admin/class-woo_buy_now_button_settings.php:102
 msgid "Cart Page"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:206
+#: includes/class-woo_buy_now_button_backend.php:197
 msgid "Cart page"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:207
-#: includes/admin/class-woo_buy_now_button_settings.php:102
+#: includes/class-woo_buy_now_button_backend.php:198
+#: includes/admin/class-woo_buy_now_button_settings.php:101
 msgid "Checkout Page"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:218
+#: includes/admin/class-woo_buy_now_button_settings.php:217
 msgid "Choose button style."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:175
+#: includes/admin/class-woo_buy_now_button_settings.php:174
 msgid "Choose specific category(s)."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:161
+#: includes/admin/class-woo_buy_now_button_settings.php:160
 msgid "Choose specific product type(s)."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:189
+#: includes/admin/class-woo_buy_now_button_settings.php:188
 msgid "Choose specific product(s)."
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:208
-#: includes/admin/class-woo_buy_now_button_settings.php:104
+#: includes/class-woo_buy_now_button_backend.php:199
+#: includes/admin/class-woo_buy_now_button_settings.php:103
 msgid "Custom Page"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:111
+#: includes/admin/class-woo_buy_now_button_settings.php:110
 msgid "Custom Redirect URL"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:222
+#: includes/admin/class-woo_buy_now_button_settings.php:221
 msgid "Custom Style"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:183
-#: includes/admin/class-woo_buy_now_button_settings.php:125
+#: includes/class-woo_buy_now_button_backend.php:174
+#: includes/admin/class-woo_buy_now_button_settings.php:124
 msgid "Default Shop Quantity"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:221
+#: includes/admin/class-woo_buy_now_button_settings.php:220
 msgid "Default Style"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:161
+#: includes/class-woo_buy_now_button_backend.php:152
 msgid "Disable Buy Now Button"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:156
+#: includes/admin/class-woo_buy_now_button_settings.php:155
 msgid "Disable Buy Now Button Based on Specific Product Types."
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:162
+#: includes/class-woo_buy_now_button_backend.php:153
 msgid "Disable Buy Now Button for this product."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:169
+#: includes/admin/class-woo_buy_now_button_settings.php:168
 msgid "Disable on Categories"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:155
+#: includes/admin/class-woo_buy_now_button_settings.php:154
 msgid "Disable on Product Types"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:183
+#: includes/admin/class-woo_buy_now_button_settings.php:182
 msgid "Disable on Products"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:92
-#: includes/admin/class-woo_buy_now_button_settings.php:45
+#: includes/class-woo_buy_now_button_backend.php:83
+#: includes/admin/class-woo_buy_now_button_settings.php:46
 msgid "Documentation"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:54
-msgid "Enable Button on"
+#: includes/admin/class-woo_buy_now_button_settings.php:60
+msgid "Enable Button on Shop"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:218
+#: includes/admin/class-woo_buy_now_button_settings.php:54
+msgid "Enable Button on Single"
+msgstr ""
+
+#: includes/class-woo_buy_now_button_backend.php:209
 msgid "Enter custom link only for custom redirect like Amazon product link."
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:196
+#: includes/class-woo_buy_now_button_backend.php:187
 msgid "Enter Text to Show on Buy Now button for this product."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:283
+#: includes/admin/class-woo_buy_now_button_settings.php:275
 msgid "Font size"
 msgstr ""
 
@@ -178,42 +182,42 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:93
-#: includes/admin/class-woo_buy_now_button_settings.php:46
+#: includes/class-woo_buy_now_button_backend.php:84
+#: includes/admin/class-woo_buy_now_button_settings.php:47
 msgid "Get Help &amp; Support"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:776
+#: includes/admin/class-woo_buy_now_button_settings.php:765
 msgid "Get Pro Features"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:205
+#: includes/class-woo_buy_now_button_backend.php:196
 msgid "Global"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:70
+#: includes/class-woo_buy_now_button_backend.php:66
 msgid "Go Pro"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:168
-#: includes/admin/class-woo_buy_now_button_settings.php:146
+#: includes/class-woo_buy_now_button_backend.php:159
+#: includes/admin/class-woo_buy_now_button_settings.php:145
 msgid "Hide Add To Cart"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:169
+#: includes/class-woo_buy_now_button_backend.php:160
 msgid "Hide Add To Cart Button for this product."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:147
+#: includes/admin/class-woo_buy_now_button_settings.php:146
 msgid "Hide Add To Cart Button from Single Product and Shop Page."
+msgstr ""
+
+#. Author URI of the plugin
+msgid "http://wpxpress.net"
 msgstr ""
 
 #. URI of the plugin
 msgid "https://wordpress.org/plugins/quick-buy-now-button-for-woocommerce/"
-msgstr ""
-
-#. Author URI of the plugin
-msgid "https://wpxpress.net"
 msgstr ""
 
 #. Description of the plugin
@@ -223,11 +227,11 @@ msgid ""
 "quick purchase."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:296
+#: includes/admin/class-woo_buy_now_button_settings.php:287
 msgid "Margin"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:304
+#: includes/admin/class-woo_buy_now_button_settings.php:294
 msgid "Padding"
 msgstr ""
 
@@ -235,107 +239,107 @@ msgstr ""
 msgid "Quick Buy Now Button for WooCommerce"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:154
+#: includes/class-woo_buy_now_button_backend.php:145
 #: includes/admin/class-woo_buy_now_button_settings.php:43
 msgid "Quick Buy Now Button Settings"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:217
+#: includes/class-woo_buy_now_button_backend.php:208
 msgid "Redirect Custom Link"
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:203
-#: includes/admin/class-woo_buy_now_button_settings.php:97
+#: includes/class-woo_buy_now_button_backend.php:194
+#: includes/admin/class-woo_buy_now_button_settings.php:96
 msgid "Redirect Location"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:139
+#: includes/admin/class-woo_buy_now_button_settings.php:138
 msgid "Reset the Cart Before Doing Buy Now."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:87
+#: includes/admin/class-woo_buy_now_button_settings.php:86
 msgid "Select position where button will show on shop and archive page."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:73
+#: includes/admin/class-woo_buy_now_button_settings.php:72
 msgid "Select position where button will show on single product page."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:98
+#: includes/admin/class-woo_buy_now_button_settings.php:97
 msgid "Select redirect location to after click buy now button."
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:210
+#: includes/class-woo_buy_now_button_backend.php:201
 msgid "Select where to redirect for this product."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:238
+#: includes/admin/class-woo_buy_now_button_settings.php:236
 msgid "Set button background color."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:247
+#: includes/admin/class-woo_buy_now_button_settings.php:243
 msgid "Set button border color."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:270
+#: includes/admin/class-woo_buy_now_button_settings.php:263
 msgid "Set button border radius in px."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:256
+#: includes/admin/class-woo_buy_now_button_settings.php:250
 msgid "Set button border size in px."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:230
+#: includes/admin/class-woo_buy_now_button_settings.php:229
 msgid "Set button text color."
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:184
+#: includes/class-woo_buy_now_button_backend.php:175
 msgid "Set Default Quantity for this product on shop / archive page."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:284
+#: includes/admin/class-woo_buy_now_button_settings.php:276
 msgid "Set font size in px."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:112
+#: includes/admin/class-woo_buy_now_button_settings.php:111
 msgid "Set global custom URL to redirect."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:297
+#: includes/admin/class-woo_buy_now_button_settings.php:288
 msgid "Set margin value in px."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:305
+#: includes/admin/class-woo_buy_now_button_settings.php:295
 msgid "Set padding value in px."
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:126
+#: includes/admin/class-woo_buy_now_button_settings.php:125
 msgid ""
 "Set quantity number to be added to the cart when clicked on the Buy Now "
 "button from shop page."
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:62
+#: includes/class-woo_buy_now_button_backend.php:61
 msgid "Settings"
 msgstr ""
 
 #: includes/admin/class-woo_buy_now_button_settings.php:63
-msgid "Shop / Archive Page."
+msgid "Show Buy Now Button on Shop / Archive Page."
 msgstr ""
 
 #: includes/admin/class-woo_buy_now_button_settings.php:55
-msgid "Single Product Page."
+msgid "Show Buy Now Button on Single Product Page."
 msgstr ""
 
 #. Author of the plugin
 msgid "Tanvirul Haque"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:237
+#: includes/admin/class-woo_buy_now_button_settings.php:235
 msgid "Text Background Color"
 msgstr ""
 
-#: includes/admin/class-woo_buy_now_button_settings.php:229
+#: includes/admin/class-woo_buy_now_button_settings.php:228
 msgid "Text Color"
 msgstr ""
 
@@ -345,10 +349,10 @@ msgid ""
 "extension."
 msgstr ""
 
-#: includes/class-woo_buy_now_button_backend.php:156
+#: includes/class-woo_buy_now_button_backend.php:147
 msgid "The following options control the Buy Now button for this product."
 msgstr ""
 
-#: quick-buy-now-button-for-woocommerce.php:41
+#: quick-buy-now-button-for-woocommerce.php:38
 msgid "WooCommerce"
 msgstr ""

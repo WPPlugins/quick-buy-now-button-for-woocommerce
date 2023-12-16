@@ -31,7 +31,9 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 		protected function hooks() {
 			add_action( 'template_redirect', array( $this, 'buy_now_button_submit' ) );
 
-			add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 99 );
+			if ( 'custom' == get_option( 'wbnb_button_style', 'default' ) ) {
+				add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 99 );
+			}
 
 			if ( 'yes' == get_option( 'wbnb_enable_button_single', 'yes' ) ) {
 				$this->button_position_single();
@@ -49,10 +51,6 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 		 * Enqueue Scripts
 		 */
 		public function enqueue_scripts() {
-			if ( 'custom' != get_option( 'wbnb_button_style', 'default' ) ) {
-				return;
-			}
-
 			if ( ! is_woocommerce() ) {
 				return;
 			}
