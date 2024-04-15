@@ -3,10 +3,10 @@ Contributors: tanvirul
 Tags: buy now, buy now button, quick buy, woocommerce quick buy, woocommerce direct checkout
 Requires PHP: 7.4
 Requires at least: 4.8
-Tested up to: 6.4
+Tested up to: 6.5
 WC requires at least: 4.5
-WC tested up to: 8.4
-Stable tag: trunk
+WC tested up to: 8.7
+Stable tag: 1.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,12 @@ If you are unable to use any of the methods due to internet connectivity and fil
 7. Activate the plugin.
 
 == Changelog ==
+
+= 1.0.12 =
+* Add - WordPress 6.5+ compatibility
+* Add - WooCommerce 8.7+ compatibility
+* Fix - Missing button custom styles on products shortcode
+* Fix - Button default styles are not reverting with advanced version
 
 = 1.0.11 =
 * Add - WordPress 6.4+ compatibility

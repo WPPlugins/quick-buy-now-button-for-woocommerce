@@ -51,7 +51,11 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 		 * Enqueue Scripts
 		 */
 		public function enqueue_scripts() {
-			if ( ! is_woocommerce() ) {
+			/*if ( ! is_woocommerce() ) {
+				return; // Keep commented those codes, products shortcode missing custom styles
+			}*/
+
+			if ( 'custom' !== get_option( 'wbnb_button_style', 'default' ) ) {
 				return;
 			}
 
