@@ -204,7 +204,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 			}
 
 			$product_id        = $product->get_ID();
-			$button_class      = apply_filters( 'woo_buy_now_button_class_arcive', 'wc-buy-now-btn wc-buy-now-btn-archive button add_to_cart_button', $product_id );
+			$button_class      = apply_filters( 'woo_buy_now_button_class_archive', 'wc-buy-now-btn wc-buy-now-btn-archive button add_to_cart_button', $product_id );
 			$button_text       = apply_filters( 'woo_buy_now_button_text_archive', get_option( 'wbnb_button_text', 'Buy Now' ), $product_id );
 			$quantity          = apply_filters( 'woo_buy_now_button_quantity', get_option( 'wbnb_default_qnt', 1 ), $product_id );
 			$redirect_location = apply_filters( 'woo_buy_now_redirect_location', get_option( 'wbnb_redirect_location', 'checkout' ), $product_id );
