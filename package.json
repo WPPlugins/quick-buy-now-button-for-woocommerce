@@ -1,6 +1,6 @@
 {
   "name": "quick-buy-now-button-for-woocommerce",
-  "version": "1.2.0",
+  "version": "1.3.1",
   "description": "Quick Buy Now Button for WooCommerce",
   "main": "build/index.js",
   "scripts": {
@@ -27,7 +27,6 @@
     "includes",
     "languages",
     "build",
-    "src",
     "readme.txt",
     "wpml-config.xml"
   ]

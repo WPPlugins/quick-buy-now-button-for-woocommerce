@@ -2,7 +2,7 @@
 /**
  * Uninstall: remove analytics data only when the store opted in.
  *
- * Order meta (_wbnb, _wbnb_buy_now, _wbnb_returning) is part of the order history and is kept.
+ * Order meta (_wbnb, _wbnb_buy_now, _wbnb_returning, _wbnb_link) is part of the order history and is kept.
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
@@ -19,6 +19,7 @@ function woo_buy_now_button_uninstall_site() {
 
 	// Jobs are gone: let a reinstall schedule them again.
 	delete_option( 'wbnb_analytics_jobs' );
+	delete_option( 'wbnb_version' );
 
 	if ( 'yes' !== get_option( 'wbnb_remove_data_on_uninstall', 'no' ) && ! ( defined( 'WBNB_REMOVE_ALL_DATA' ) && WBNB_REMOVE_ALL_DATA ) ) {
 		return;

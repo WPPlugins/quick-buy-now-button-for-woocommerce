@@ -32,6 +32,11 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 		const SESSION_KEY = 'wbnb_attr';
 
 		/**
+		 * User meta key for a logged-in shopper's copy of the map.
+		 */
+		const USER_META_KEY = '_wbnb_attr';
+
+		/**
 		 * Action Scheduler group.
 		 */
 		const GROUP = 'wbnb';
@@ -58,6 +63,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 
 		protected function includes() {
 			require_once dirname( __FILE__ ) . '/class-woo_buy_now_button_analytics_store.php';
+			require_once dirname( __FILE__ ) . '/class-woo_buy_now_button_analytics_stats.php';
 		}
 
 		protected function hooks() {
@@ -121,6 +127,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 				'shortcode-archive' => 4,
 				'sticky'           => 5,
 				'quickview'        => 6,
+				'link'             => 7,
 				'other'            => 9,
 			) );
 		}
@@ -239,6 +246,30 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 		}
 
 		/**
+		 * Start the context for a buy link: the /checkout-link/ request that builds the shopper's cart.
+		 *
+		 * @param int $link_id      Buy link ID.
+		 * @param int $product_id   Product ID.
+		 * @param int $variation_id Variation ID, 0 for none.
+		 * @param int $qty          Quantity.
+		 */
+		public function start_link_context( $link_id, $product_id, $variation_id, $qty ) {
+			if ( ! self::is_enabled() ) {
+				return;
+			}
+
+			$this->start_context( $product_id, $variation_id, $qty, 'link' );
+
+			if ( $this->context ) {
+				$modes = self::modes();
+
+				// A buy link always opens checkout, whatever the button's redirect setting is.
+				$this->context['mode'] = $modes['checkout'];
+				$this->context['link'] = absint( $link_id );
+			}
+		}
+
+		/**
 		 * Start tracking a Buy Now request.
 		 */
 		protected function start_context( $product_id, $variation_id, $qty, $source ) {
@@ -280,6 +311,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 				'keys'              => array(),
 				'event_id'          => 0,
 				'flushed'           => false,
+				'link'              => 0,
 			);
 		}
 
@@ -310,7 +342,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 		public function cart_emptied() {
 			// A debounced repeat click re-adds the same product (same cart item key), so its attribution still applies.
 			if ( WC()->session && ! $this->debounced ) {
-				WC()->session->set( self::SESSION_KEY, null );
+				$this->set_map( array() );
 			}
 
 			if ( $this->context ) {
@@ -375,7 +407,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 			WC()->session->set( 'wbnb_last', array_slice( $last, -10, null, true ) );
 
 			if ( $context['event_id'] && ! empty( $context['keys'] ) ) {
-				$map = (array) WC()->session->get( self::SESSION_KEY, array() );
+				$map = $this->get_map();
 
 				foreach ( array_keys( $context['keys'] ) as $cart_item_key ) {
 					$map[ $cart_item_key ] = array(
@@ -388,10 +420,11 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 						'v'    => $context['variation_id'],
 						'q'    => $context['qty'],
 						'cv'   => 0,
+						'l'    => $context['link'],
 					);
 				}
 
-				WC()->session->set( self::SESSION_KEY, $map );
+				$this->set_map( $map );
 			}
 
 			return $context['event_id'];
@@ -477,7 +510,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 				return;
 			}
 
-			$map = (array) WC()->session->get( self::SESSION_KEY, array() );
+			$map = $this->get_map();
 
 			if ( empty( $map ) ) {
 				return;
@@ -514,7 +547,51 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 			}
 
 			if ( $changed ) {
-				WC()->session->set( self::SESSION_KEY, $map );
+				$this->set_map( $map );
+			}
+		}
+
+		/**
+		 * Get the cart item key => attribution map.
+		 *
+		 * A logged-in shopper's map is also kept in user meta, and that copy wins: a parallel request
+		 * (such as the Action Scheduler runner started by the Buy Now click) can save an older copy of
+		 * the WooCommerce session and drop the map from it.
+		 *
+		 * @return array
+		 */
+		protected function get_map() {
+			$map = WC()->session ? (array) WC()->session->get( self::SESSION_KEY, array() ) : array();
+
+			if ( is_user_logged_in() ) {
+				$saved = get_user_meta( get_current_user_id(), self::USER_META_KEY, true );
+
+				if ( is_array( $saved ) ) {
+					$map = array_merge( $map, $saved );
+				}
+			}
+
+			return $map;
+		}
+
+		/**
+		 * Store the cart item key => attribution map. An empty map removes it.
+		 *
+		 * @param array $map Map.
+		 */
+		protected function set_map( $map ) {
+			if ( WC()->session ) {
+				WC()->session->set( self::SESSION_KEY, empty( $map ) ? null : $map );
+			}
+
+			if ( ! is_user_logged_in() ) {
+				return;
+			}
+
+			if ( empty( $map ) ) {
+				delete_user_meta( get_current_user_id(), self::USER_META_KEY );
+			} else {
+				update_user_meta( get_current_user_id(), self::USER_META_KEY, $map );
 			}
 		}
 
@@ -539,7 +616,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 				return;
 			}
 
-			$map = (array) WC()->session->get( self::SESSION_KEY, array() );
+			$map = $this->get_map();
 
 			if ( empty( $map[ $cart_item_key ] ) || ! $this->in_window( $map[ $cart_item_key ] ) ) {
 				return;
@@ -547,14 +624,21 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 
 			$entry = $map[ $cart_item_key ];
 
-			$item->update_meta_data( '_wbnb', array(
+			$meta = array(
 				'v'    => 1,
 				'src'  => (int) $entry['src'],
 				'mode' => (int) $entry['mode'],
 				't'    => (int) $entry['t'],
 				'e'    => (int) $entry['e'],
 				'dev'  => (int) $entry['dev'],
-			) );
+			);
+
+			// Added through a buy link.
+			if ( ! empty( $entry['l'] ) ) {
+				$meta['link'] = (int) $entry['l'];
+			}
+
+			$item->update_meta_data( '_wbnb', $meta );
 		}
 
 		/**
@@ -563,16 +647,31 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics' ) ) {
 		 * @param WC_Order $order Order.
 		 */
 		public function tag_order( $order ) {
-			foreach ( $order->get_items() as $item ) {
-				if ( is_array( $item->get_meta( '_wbnb' ) ) ) {
-					$order->update_meta_data( '_wbnb_buy_now', 1 );
+			$buy_now = false;
+			$link_id = 0;
 
-					return;
+			foreach ( $order->get_items() as $item ) {
+				$meta = $item->get_meta( '_wbnb' );
+
+				if ( is_array( $meta ) ) {
+					$buy_now = true;
+					$link_id = $link_id ? $link_id : ( isset( $meta['link'] ) ? absint( $meta['link'] ) : 0 );
 				}
 			}
 
 			// Store API draft orders are updated in place: the Buy Now item may have been removed.
-			$order->delete_meta_data( '_wbnb_buy_now' );
+			if ( $buy_now ) {
+				$order->update_meta_data( '_wbnb_buy_now', 1 );
+			} else {
+				$order->delete_meta_data( '_wbnb_buy_now' );
+			}
+
+			// The buy link the order came from, for the per-link order count.
+			if ( $link_id ) {
+				$order->update_meta_data( '_wbnb_link', $link_id );
+			} else {
+				$order->delete_meta_data( '_wbnb_link' );
+			}
 		}
 
 		/**

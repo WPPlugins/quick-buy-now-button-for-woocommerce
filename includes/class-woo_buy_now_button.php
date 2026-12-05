@@ -54,6 +54,8 @@ if ( ! class_exists( 'Woo_Buy_Now_Button' ) ) {
 
 		public function hooks() {
 			add_action( 'init', array( $this, 'language' ), 1 );
+			// Late, after add-ons registered their own rules.
+			add_action( 'init', array( $this, 'flush_rewrite_rules_on_update' ), 100 );
 
 			
 			// remove_action( 'woocommerce_after_shop_loop_item', array( $this->get_frontend(), 'buy_now_button_archive'), 11 );
@@ -63,6 +65,18 @@ if ( ! class_exists( 'Woo_Buy_Now_Button' ) ) {
 			$this->get_frontend();
 			$this->get_backend();
 			$this->get_analytics();
+		}
+
+		/**
+		 * Rebuild the saved rewrite rules once after each plugin update, so a rule an older
+		 * version (or an add-on) no longer registers is dropped.
+		 */
+		public function flush_rewrite_rules_on_update() {
+			if ( WOO_BUY_NOW_BUTTON_PLUGIN_VERSION !== get_option( 'wbnb_version' ) ) {
+				update_option( 'wbnb_version', WOO_BUY_NOW_BUTTON_PLUGIN_VERSION );
+				// Not flush_rewrite_rules(): it would save the rules before later init hooks add theirs. WordPress rebuilds them.
+				delete_option( 'rewrite_rules' );
+			}
 		}
 
 		public function language() {

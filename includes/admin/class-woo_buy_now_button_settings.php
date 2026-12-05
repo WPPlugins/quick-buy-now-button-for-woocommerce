@@ -13,6 +13,9 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
 		$this->id    = 'woo-buy-now-button';
 		$this->label = esc_html__( 'Buy Now Button', 'woo-buy-now-button' );
 
+		add_action( 'woocommerce_admin_field_wbnb_reports', array( $this, 'output_reports_upsell' ) );
+		add_action( 'woocommerce_admin_field_wbnb_links', array( $this, 'output_links_upsell' ) );
+
 		parent::__construct();
 	}
 
@@ -25,13 +28,114 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
 		// Add-ons (Pro) add sections here and their fields with the woocommerce_get_settings_woo-buy-now-button filter.
 		return apply_filters( 'woo_buy_now_settings_sections', array(
 			''       => __( 'General', 'woo-buy-now-button' ),
-			'button_styles' => __( 'Button Styles', 'woo-buy-now-button' )
+			'button_styles' => __( 'Button Styles', 'woo-buy-now-button' ),
+			'buy_links'     => __( 'Buy links', 'woo-buy-now-button' ),
+			'reports'       => __( 'Reports', 'woo-buy-now-button' ),
 		) );
+	}
+
+	/**
+	 * Reports section: one field. Pro prints the report; free prints a call to action.
+	 */
+	public function get_settings_for_reports_section() {
+		return array(
+			array(
+				'type' => 'wbnb_reports',
+				'id'   => 'wbnb_reports',
+			),
+		);
+	}
+
+	/**
+	 * Call to action in the Reports section, shown only when Pro is not there to print the report.
+	 */
+	public function output_reports_upsell() {
+		global $hide_save_button;
+
+		// Pro (1.3.0+) prints the report itself.
+		if ( class_exists( 'Woo_Buy_Now_Button_Pro_Reports', false ) ) {
+			return;
+		}
+
+		$hide_save_button = true;
+		$since            = get_option( 'wbnb_analytics_since' );
+		?>
+		<div style="max-width:640px;margin-top:12px;padding:24px;background:#fff;border:1px solid #dcdcde;border-radius:4px;">
+			<?php if ( woo_buy_now_button()->is_pro() ) : ?>
+				<?php // An older Pro without reports: its owner needs an update, not a sales pitch. ?>
+				<h2 style="margin-top:0;"><?php esc_html_e( 'Update Pro to see Buy Now reports', 'woo-buy-now-button' ); ?></h2>
+				<p><?php esc_html_e( 'Update Quick Buy Now Button Pro to version 1.3.0 or later to see Buy Now reports here.', 'woo-buy-now-button' ); ?></p>
+			<?php else : ?>
+				<h2 style="margin-top:0;"><?php esc_html_e( 'See which products earn from the Buy Now button', 'woo-buy-now-button' ); ?></h2>
+				<?php if ( $since && Woo_Buy_Now_Button_Analytics::is_enabled() ) : ?>
+					<p>
+						<?php
+						/* translators: %s: date. */
+						echo esc_html( sprintf( __( 'Your Buy Now data has been recorded since %s, so Pro shows your history from day one.', 'woo-buy-now-button' ), wp_date( get_option( 'date_format' ), strtotime( $since . ' UTC' ) ) ) );
+						?>
+					</p>
+				<?php endif; ?>
+				<p>
+					<?php esc_html_e( 'Buy Now reports are in Pro: which products, button places and days earn the most, where shoppers drop off before ordering, and how Buy Now orders compare with the rest of your store. Export it all as CSV.', 'woo-buy-now-button' ); ?>
+				</p>
+				<p>
+					<a class="button button-primary" target="_blank" rel="noopener" href="<?php echo esc_url( woo_buy_now_button()->upgrade_url( 'reports-tab' ) ); ?>">
+						<?php esc_html_e( 'Upgrade to Pro', 'woo-buy-now-button' ); ?>
+					</a>
+				</p>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Buy links section: one field. Pro prints the screen; free prints a call to action.
+	 */
+	public function get_settings_for_buy_links_section() {
+		return array(
+			array(
+				'type' => 'wbnb_links',
+				'id'   => 'wbnb_links',
+			),
+		);
+	}
+
+	/**
+	 * Call to action in the Buy links section, shown only when Pro is not there to print the screen.
+	 */
+	public function output_links_upsell() {
+		global $hide_save_button;
+
+		// Pro (1.3.1+) prints the screen itself.
+		if ( class_exists( 'Woo_Buy_Now_Button_Pro_Links', false ) ) {
+			return;
+		}
+
+		$hide_save_button = true;
+		?>
+		<div style="max-width:640px;margin-top:12px;padding:24px;background:#fff;border:1px solid #dcdcde;border-radius:4px;">
+			<?php if ( woo_buy_now_button()->is_pro() ) : ?>
+				<?php // An older Pro without Buy links: its owner needs an update, not a sales pitch. ?>
+				<h2 style="margin-top:0;"><?php esc_html_e( 'Update Pro to use Buy links', 'woo-buy-now-button' ); ?></h2>
+				<p><?php esc_html_e( 'Update Quick Buy Now Button Pro to version 1.3.1 or later to use Buy links here.', 'woo-buy-now-button' ); ?></p>
+			<?php else : ?>
+				<h2 style="margin-top:0;"><?php esc_html_e( 'Send shoppers straight to checkout with a link', 'woo-buy-now-button' ); ?></h2>
+				<p>
+					<?php esc_html_e( 'Buy links are in Pro: short links and QR codes that open checkout with a product already in the cart. Share them in emails, ads, social posts or on print, and see how many orders each link brings.', 'woo-buy-now-button' ); ?>
+				</p>
+				<p>
+					<a class="button button-primary" target="_blank" rel="noopener" href="<?php echo esc_url( woo_buy_now_button()->upgrade_url( 'buy-links-tab' ) ); ?>">
+						<?php esc_html_e( 'Upgrade to Pro', 'woo-buy-now-button' ); ?>
+					</a>
+				</p>
+			<?php endif; ?>
+		</div>
+		<?php
 	}
 
 	public function output() {
 		global $current_section, $hide_save_button;
-		
+
         $settings = $this->get_settings( $current_section );
         $this->output_fields( $settings );
 	}
@@ -212,7 +316,21 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
                 'is_pro'  => true,
             ),
 
-            // Analytics settings (wbnb_analytics_enabled, wbnb_remove_data_on_uninstall) are hidden until the dashboard card ships.
+            array(
+                'id'      => 'wbnb_analytics_enabled',
+                'type'    => 'checkbox',
+                'title'   => esc_html__( 'Buy Now Analytics', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Record Buy Now clicks and orders in your own database for the Buy Now card on the WordPress dashboard. No personal data is stored and nothing is sent outside your site.', 'woo-buy-now-button' ) . $this->get_tracking_since_text(),
+                'default' => 'yes'
+            ),
+
+            array(
+                'id'      => 'wbnb_remove_data_on_uninstall',
+                'type'    => 'checkbox',
+                'title'   => esc_html__( 'Remove Data on Uninstall', 'woo-buy-now-button' ),
+                'desc'    => esc_html__( 'Delete the Buy Now analytics data when the plugin is deleted. Buy Now marks on orders are kept.', 'woo-buy-now-button' ),
+                'default' => 'no'
+            ),
 
             // Section End
             array(
@@ -824,6 +942,20 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
         
         // In pro version, all types are allowed (empty array means no restrictions)
         return array();
+    }
+
+    /**
+     * " Tracking since {date}." for the analytics setting, empty before the first install run.
+     */
+    public function get_tracking_since_text() {
+        $since = get_option( 'wbnb_analytics_since' );
+
+        if ( ! $since ) {
+            return '';
+        }
+
+        /* translators: %s: date. */
+        return ' ' . esc_html( sprintf( __( 'Tracking since %s.', 'woo-buy-now-button' ), wp_date( get_option( 'date_format' ), strtotime( $since . ' UTC' ) ) ) );
     }
 
     public function get_pro_link_html() {

@@ -719,7 +719,8 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 				$allowed_types = array_intersect( $allowed_types, array( 'simple', 'variable' ) );
 			}
 
-			return $allowed_types;
+			// Re-index, so the script gets a list (wbnb_params.product_types) and not an object
+			return array_values( $allowed_types );
 		}
 
 		/**

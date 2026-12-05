@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('wp-hooks'), 'version' => 'cc958bb964e6cc4cc771');
+<?php return array('dependencies' => array('wp-hooks'), 'version' => 'abc805a9ffdae60dfb4c');

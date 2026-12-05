@@ -445,6 +445,9 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Analytics_Store' ) ) {
 			foreach ( array( 'wbnb_db_version', 'wbnb_analytics_since', 'wbnb_analytics_aggregated_through', 'wbnb_analytics_jobs', 'wbnb_analytics_enabled', 'wbnb_remove_data_on_uninstall' ) as $option ) {
 				delete_option( $option );
 			}
+
+			// Logged-in shoppers' pending Buy Now attribution (Woo_Buy_Now_Button_Analytics::USER_META_KEY).
+			delete_metadata( 'user', 0, '_wbnb_attr', '', true );
 		}
 	}
 }

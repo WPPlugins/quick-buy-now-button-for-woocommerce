@@ -6,7 +6,7 @@ Requires at least: 4.8
 Tested up to: 7.1
 WC requires at least: 4.6
 WC tested up to: 11.2
-Stable tag: 1.2.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,19 +124,33 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 = What data does the plugin store? =
 
-To show what the Buy Now button earns, the plugin records Buy Now usage in your own database: which product, button and checkout type was used, whether the product was added, whether checkout was reached, and the device type (mobile or desktop). Orders placed through Buy Now are marked. No IP address, name, email address, user account or browser details are stored, and nothing is sent outside your site.
+To show what the Buy Now button earns, the plugin records Buy Now usage in your own database: which product, button and checkout type was used, whether the product was added, whether checkout was reached, and the device type (mobile or desktop). Orders placed through Buy Now are marked. No IP address, name, email address, user account or browser details are stored, and nothing is sent outside your site. The "Buy Now Button" card on the WordPress dashboard shows the totals for the last 7 days.
 
-Detailed records are kept for 365 days; daily totals are kept until the plugin is deleted. Developers can switch recording off with the `woo_buy_now_analytics_should_track` filter, and remove the data on uninstall by adding `define( 'WBNB_REMOVE_ALL_DATA', true );` to wp-config.php.
+You can switch this off under WooCommerce -> Settings -> Buy Now Button -> Buy Now Analytics. Detailed records are kept for 365 days; daily totals are kept until the plugin is deleted. To delete this data together with the plugin, switch on "Remove Data on Uninstall" on the same screen. Developers can also switch recording off with the `woo_buy_now_analytics_should_track` filter, and remove the data on uninstall by adding `define( 'WBNB_REMOVE_ALL_DATA', true );` to wp-config.php.
 
-= Where is the source code of the JavaScript files? =
+= What do the numbers on the Buy Now dashboard card mean? =
 
-The readable source is included in the plugin's `src` folder. The `build` folder holds the compiled files, made with `@wordpress/scripts` (`npm install && npm run build`).
+"Buy Now orders" are paid orders (Processing, Completed or Refunded) with at least one product bought through the Buy Now button. "Buy Now revenue" is the total of those Buy Now products after discounts, before tax and shipping, minus refunds. "Clicks that became orders" is Buy Now orders divided by Buy Now clicks. Clicks and orders by store managers are not counted. You can hide the card with Screen Options on the dashboard.
 
 = Does the plugin send data to external servers? =
 
 No. it dose not send any data to any external servers.
 
 == Changelog ==
+
+= 1.3.1 =
+* Fix - Another plugin's cart popup opening over Popup Checkout after Buy Now
+* Update - Translation file
+
+= 1.3.0 =
+* New - Buy links section in the Buy Now Button settings; the buy links themselves are part of Pro
+* New - "Buy Now Button" card on the WordPress dashboard: Buy Now revenue, orders and the share of clicks that became orders, for the last 7 days
+* New - Buy Now Analytics and Remove Data on Uninstall settings
+* New - Reports section in the Buy Now Button settings; the reports themselves are part of Pro
+* Fix - Buy Now button acting like Add to Cart when a theme or another plugin has its own Ajax add to cart
+* Fix - Buy Now button doing nothing when Popup Checkout is set for a single product through the `woo_buy_now_redirect_location` filter
+* Fix - Popup Checkout falling back to a normal redirect with some saved Product Types settings
+* Fix - Buy Now orders of logged-in customers sometimes not counted in Buy Now Analytics
 
 = 1.2.0 =
 * Add - WooCommerce 11.2+ compatibility
