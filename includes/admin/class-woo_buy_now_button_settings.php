@@ -250,6 +250,17 @@ class Woo_Buy_Now_Button_Settings extends WC_Settings_Page {
             ),
 
             array(
+                'id'      => 'wbnb_safe_cart',
+                'type'    => 'checkbox',
+                'title'   => esc_html__( 'Safe Cart', 'woo-buy-now-button' ),
+                'desc'    => ! function_exists( 'woo_buy_now_button_pro' )
+                    ? esc_html__( 'Buy Now checks out only the clicked product. The products already in the cart are kept and come back after the order.', 'woo-buy-now-button' ) . ' ' . sprintf( '<a href="%s" target="_blank" style="color:#d63638; font-size: 12px;"><b>%s</b></a>', esc_url( woo_buy_now_button()->upgrade_url( 'settings-safe-cart' ) ), __( 'Upgrade to Pro to keep the cart.', 'woo-buy-now-button' ) )
+                    : esc_html__( 'Buy Now checks out only the clicked product. The products already in the cart are kept and come back after the order. Works when Buy Now goes to Checkout or Popup Checkout, and replaces Auto Reset Cart there.', 'woo-buy-now-button' ),
+                'default' => 'no',
+                'is_pro'  => true,
+            ),
+
+            array(
                 'id'      => 'wbnb_hide_add_to_cart',
                 'type'    => 'checkbox',
                 'title'   => esc_html__( 'Hide Add To Cart', 'woo-buy-now-button' ),

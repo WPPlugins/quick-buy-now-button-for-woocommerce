@@ -6,7 +6,7 @@ Requires at least: 4.8
 Tested up to: 7.1
 WC requires at least: 4.6
 WC tested up to: 11.2
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,9 @@ Choose which products to display the Buy Now button to optimize the buying exper
 👉 **Product level Settings for Buy Now Buttons**
 Customize the Buy Now button settings for individual products, which gives you the ultimate control over Buy Now button.
 
+👉 **Safe Cart for Buy Now**
+Buy Now checks out only the clicked product. The products already in the customer's cart are saved and come back after the order.
+
 👉 **Many more features are coming soon...**
 
 If you have any suggestions for improvements to this plugin, please let us know your feedback, and we will try to add it.
@@ -137,6 +140,11 @@ You can switch this off under WooCommerce -> Settings -> Buy Now Button -> Buy N
 No. it dose not send any data to any external servers.
 
 == Changelog ==
+
+= 1.4.0 =
+* New - Buy Now column in the orders list, shown once the store has 5 Buy Now orders
+* Dev - `woo_buy_now_reset_cart` filter and `woo_buy_now_before_reset_cart` action
+* Dev - `woo_buy_now_button_orders_column_show`, `woo_buy_now_button_orders_column_header` and `woo_buy_now_button_orders_column_cell` filters
 
 = 1.3.1 =
 * Fix - Another plugin's cart popup opening over Popup Checkout after Buy Now

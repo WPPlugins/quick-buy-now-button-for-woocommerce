@@ -28,6 +28,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Backend' ) ) {
 
 		protected function includes() {
 			require_once dirname( __FILE__ ) . '/admin/class-woo_buy_now_button_dashboard.php';
+			require_once dirname( __FILE__ ) . '/admin/class-woo_buy_now_button_orders_column.php';
 		}
 
 		protected function hooks() {
@@ -37,6 +38,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Backend' ) ) {
 			add_filter( 'woocommerce_get_settings_pages', array( $this, 'admin_settings_page' ), 11 );
 			add_action( 'admin_menu', array( $this, 'admin_settings_menu' ) );
 			add_action( 'wp_dashboard_setup', array( 'Woo_Buy_Now_Button_Dashboard', 'register' ) );
+			Woo_Buy_Now_Button_Orders_Column::init();
 
 			add_filter( 'woocommerce_product_data_tabs', array( $this, 'product_data_tab' ) );
 			add_action( 'woocommerce_product_data_panels', array( $this, 'product_data_panel' ) );

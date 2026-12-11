@@ -219,8 +219,8 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 
 			// Clear cart for Buy Now: if using popup checkout OR if reset cart setting is enabled
 			if ( $is_buy_now ) {
-				if ( 'popup-checkout' === $redirect_location && 'yes' === get_option( 'wbnb_reset_cart', 'no' ) ) {
-					WC()->cart->empty_cart();
+				if ( 'popup-checkout' === $redirect_location ) {
+					$this->maybe_reset_cart( $product_id );
 				}
 			}
 
@@ -631,9 +631,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 			}
 
 			// Auto reset cart before buy now
-			if ( 'yes' == get_option( 'wbnb_reset_cart', 'no' ) ) {
-				WC()->cart->empty_cart();
-			}
+			$cart_reset = $this->maybe_reset_cart( $product_id );
 
 			if ( $variation_id && $product->is_type( 'variable' ) ) {
 				// For Variable Product
@@ -645,7 +643,7 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 					}
 				}
 
-				if ( 'yes' == get_option( 'wbnb_reset_cart', 'no' ) ) {
+				if ( $cart_reset ) {
 					WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation );
 				}
 			} else {
@@ -680,6 +678,36 @@ if ( ! class_exists( 'Woo_Buy_Now_Button_Frontend' ) ) {
 
 			wp_safe_redirect( $redirect_url );
 			exit;
+		}
+
+		/**
+		 * Empty the cart before Buy Now when "Auto Reset Cart" is on.
+		 *
+		 * @param int $product_id Product being bought.
+		 *
+		 * @return bool True when the cart was emptied.
+		 */
+		protected function maybe_reset_cart( $product_id ) {
+			/**
+			 * Should Buy Now empty the cart first.
+			 *
+			 * @param bool $reset      The "Auto Reset Cart" setting.
+			 * @param int  $product_id Product being bought.
+			 */
+			$reset = (bool) apply_filters( 'woo_buy_now_reset_cart', 'yes' === get_option( 'wbnb_reset_cart', 'no' ), $product_id );
+
+			if ( $reset ) {
+				/**
+				 * Buy Now is about to empty the cart.
+				 *
+				 * @param int $product_id Product being bought.
+				 */
+				do_action( 'woo_buy_now_before_reset_cart', $product_id );
+
+				WC()->cart->empty_cart();
+			}
+
+			return $reset;
 		}
 
 		/**

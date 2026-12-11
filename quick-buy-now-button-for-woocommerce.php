@@ -4,7 +4,7 @@
 * Plugin URI: https://wordpress.org/plugins/quick-buy-now-button-for-woocommerce/
 * Description: Makes your customers' checkout process easier and faster and allows you to redirect customers directly to the checkout, cart or any external link for quick purchase.
 * Author: Tanvirul Haque
-* Version: 1.3.1
+* Version: 1.4.0
 * Author URI: https://wpxpress.net
 * Text Domain: woo-buy-now-button
 * Domain Path: /languages
@@ -20,7 +20,7 @@
 defined('ABSPATH') or die('Keep Silent');
 
 if (! defined('WOO_BUY_NOW_BUTTON_PLUGIN_VERSION')) {
-	define('WOO_BUY_NOW_BUTTON_PLUGIN_VERSION', '1.3.1');
+	define('WOO_BUY_NOW_BUTTON_PLUGIN_VERSION', '1.4.0');
 }
 
 if (! defined('WOO_BUY_NOW_BUTTON_PLUGIN_FILE')) {
@@ -103,3 +103,36 @@ function woo_buy_now_button_deactivate()
 }
 
 register_deactivation_hook(__FILE__, 'woo_buy_now_button_deactivate');
+
+/**
+ * After activation: open the settings page once. Not on network activation or WP-CLI.
+ */
+function woo_buy_now_button_activate($network_wide = false)
+{
+	if ($network_wide || (defined('WP_CLI') && WP_CLI)) {
+		return;
+	}
+
+	set_transient('wbnb_activation_redirect', 1, 30);
+}
+
+register_activation_hook(__FILE__, 'woo_buy_now_button_activate');
+
+function woo_buy_now_button_activation_redirect()
+{
+	if (! get_transient('wbnb_activation_redirect')) {
+		return;
+	}
+
+	delete_transient('wbnb_activation_redirect');
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only checks for a bulk activation.
+	if (wp_doing_ajax() || is_network_admin() || isset($_GET['activate-multi']) || ! class_exists('WooCommerce') || ! current_user_can('manage_woocommerce')) {
+		return;
+	}
+
+	wp_safe_redirect(admin_url('admin.php?page=wc-settings&tab=woo-buy-now-button'));
+	exit;
+}
+
+add_action('admin_init', 'woo_buy_now_button_activation_redirect');
